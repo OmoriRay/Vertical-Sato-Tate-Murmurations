@@ -2,14 +2,14 @@
   "title": "Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.1",
-  "publication_date": "2026-12-27",
+  "version": "2.0.0",
+  "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Spectral criteria and sharp cubic bounds for vertical Sato-Tate asymmetry, the prime-power transition on short level intervals, and cubic Kloosterman sums with logarithmic savings for 0 < gamma <= 1/13 and an independent FKM power saving for 0 < gamma < 1/528. omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.",
+  "description": "Sharp cubic bounds for vertical Sato-Tate asymmetry and odd Fricke traces at squarefree levels. Short intervals of length X^(1-beta) admit a range of power decay for each 0 <= beta < 2/3. For primes of order X, the cubic expansion has logarithmic savings through X^(1+gamma) for 0 < gamma < 1/9 with the convolution coefficients, and power savings from X to X^(1+gamma) for 0 < gamma < 1/356 also with coefficient one. The longer signed modulus sums and frequency tails remain open. omoriray is the sole responsible author. OpenAI and Gemini assisted with research, drafting, internal review and computation.",
   "keywords": [
     "Sato-Tate distribution",
     "murmurations",

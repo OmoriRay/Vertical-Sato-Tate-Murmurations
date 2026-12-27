@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '1.1.1';
-const date = '2026-12-27';
+const version = '2.0.0';
+const date = '2026-12-28';
 const authors = ['omoriray'];
 const read = path => readFileSync(path, 'utf8');
-const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|^!|^error:/im;
+const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|Missing character:|^!|^error:/im;
 
 function inspect(path) {
   if (statSync(path).isDirectory()) {
@@ -42,8 +42,27 @@ for (const path of ['paper/main.tex', 'README.md', 'CITATION.cff', '.zenodo.json
 for (const path of ['paper/main.tex', 'README.md', 'scripts/verify_certificates.py']) {
   assert.doesNotMatch(read(path), /40['\u2032\u2019]|\\tag\*?\{/, path);
 }
-assert.ok(main.includes('\\date{December 27, 2026 (v' + version + ')}'));
-assert.ok(main.includes('hypertexnames=false'));
+assert.ok(main.includes('\\date{December 28, 2026 (v' + version + ')}'));
+assert.match(body, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
+assert.ok(body.includes('The accompanying v' + version + ' repository'));
+assert.ok(body.includes(authors[0] + ' is the sole responsible author'));
+assert.ok(body.includes('OpenAI and Gemini assisted'));
+for (const stem of ['main', 'tlms-submission']) {
+  const pdf = readFileSync('paper/' + stem + '.pdf');
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', stem);
+  assert.match(pdf.subarray(-64).toString('latin1'), /startxref\s+\d+\s+%%EOF\s*$/, stem);
+}
+const logs = ['paper/main.log', 'paper/tlms-submission.log'].filter(existsSync);
+if (logs.length) {
+  assert.equal(logs.length, 2, 'Rebuild both manuscripts with --keep-logs');
+  const pages = logs.map(path => {
+    const output = read(path).match(/Output written on \S+ \((\d+) pages?,/);
+    assert.ok(output, 'Incomplete TeX log ' + path);
+    return Number(output[1]);
+  });
+  assert.equal(pages[0], pages[1], 'Manuscript page counts differ');
+  console.log('PASS two clean TeX logs, ' + pages[0] + ' pages each');
+}
 
 function keys(source, pattern) {
   return [...source.matchAll(pattern)].flatMap(m => m[1].split(',').map(x => x.trim()));
@@ -76,7 +95,15 @@ assert.equal(metadata.publication_date, date);
 assert.deepEqual(metadata.creators.map(x => x.name), authors);
 const cff = read('CITATION.cff');
 assert.ok(cff.includes('version: ' + version) && cff.includes('date-released: ' + date));
-assert.ok(cff.includes('title: "' + metadata.title + '"'));
+assert.deepEqual([...cff.matchAll(/^\s*title: "(.+)"$/gm)].map(m => m[1]),
+  [metadata.title, metadata.title]);
+assert.ok(cff.includes('Preprint v' + version + ', December 28, 2026.'));
+for (const bound of ['2/3', '1/9', '1/356']) {
+  assert.ok(body.includes('<' + bound), 'Missing manuscript bound ' + bound);
+  for (const source of [metadata.description, read('README.md')]) {
+    assert.ok(source.includes('< ' + bound), 'Missing release bound ' + bound);
+  }
+}
 for (const path of ['README.md', '.github/workflows/ci.yml']) {
   const data = read(path);
   for (const token of [version, date, ...authors]) assert.ok(data.includes(token), path + ' missing ' + token);

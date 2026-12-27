@@ -1,4 +1,4 @@
-"""Vertical-Sato-Tate-Murmurations v1.1.1. Standard library only. Run with python -B."""
+"""Vertical-Sato-Tate-Murmurations v2.0.0. Standard library only. Run with python -B."""
 from cmath import exp
 from collections import Counter
 from fractions import Fraction as F
@@ -288,72 +288,206 @@ def traces():
         print("Fricke", (k, N, p), row)
 
 
-def exponents():
-    # X, v, w and d costs are tracked additively as powers of X.
+def projected_rows():
+    """Check the regrouped matrix by counting every additive phase exactly."""
+    rows = 0
+    for q in range(1, 49):
+        for b in {1, -2, 6, -q, 10}:
+            g = gcd(b, q)
+            s, u = q//g, b//g
+            for N in (1, 4, 7, 25, 77):
+                if gcd(N, q) > 1:
+                    continue
+                p = 53
+                raw = Counter(b*(x*pow(N, -1, q)+p**3*y) % q
+                              for x, y in units(q).items())
+                row = u*u*pow(N, -1, s) % s
+                projected = Counter(g*((row*x+p**3*y) % s) for x, y in units(s).items())
+                lifts, rem = divmod(len(units(q)), len(units(s)))
+                assert not rem and F(lifts, g) <= 1
+                assert raw == {key: lifts*n for key, n in projected.items()}
+                rows += 1
+    assert rows == 951
+    print("Exact projected Kloosterman rows", rows)
+
+
+def collisions():
+    """Cross-check integer equalities and modulus incidence, including nonunits."""
+    blocks = equal = other = 0
+    for levels in ([12, 16, 18, 20, 24], [36, 40, 45, 49, 50, 54, 64, 72]):
+        for B in (1, 2, 4, 8):
+            pairs = [(u, n) for n in levels for i in range(B, 2*B) for u in (i, -i)]
+            products = Counter(u*u*n for u, n in pairs)
+            differences = Counter(abs(u*u*k-v*v*n) for u, n in pairs for v, k in pairs)
+            exact = sum(m*m for m in products.values())
+            assert differences[0] == exact
+            assert exact <= len(pairs)*max(products.values())
+            equal += exact
+            for Q in (12, 31):
+                for g in (1, 2, 6, Q):
+                    moduli = range(ceil(F(Q, g)), ceil(F(2*Q, g)))
+                    total = 0
+                    for s in moduli:
+                        rows = Counter(u*u*pow(n, -1, s) % s for u, n in pairs
+                                       if gcd(u*n, s) == 1)
+                        incidences = sum(m*m for m in rows.values())
+                        count = sum(m for diff, m in differences.items() if diff % s == 0)
+                        assert incidences <= count
+                        total += count
+                    nonzero = sum(m*sum(diff % s == 0 for s in moduli)
+                                  for diff, m in differences.items() if diff)
+                    assert total == exact*len(moduli)+nonzero
+                    other += nonzero
+                    blocks += 1
+    assert (blocks, equal, other) == (64, 820, 354520)
+    print("Residue collision blocks, integer equalities, nonzero incidences",
+          blocks, equal, other)
+
+
+def conductors():
+    """Enumerate admissible square divisors without assuming the root reduction."""
+    cases = Counter()
+    for N in (6, 11, 14, 15, 17, 19, 21):
+        assert squarefree(N)
+        for p in (3, 5, 7):
+            if N % p == 0:
+                continue
+            for j in range(4):
+                n = p**(2*j+1)
+                for r in range(isqrt((4*n-1)//N)+1):
+                    delta = (r*N)**2-4*n*N
+                    if r == 0 and j == 0:
+                        assert all(e <= 2 for e in range(1, isqrt(-delta)+1)
+                                   if delta % (e*e) == 0 and gcd(e, N*p) == 1)
+                    for f in range(1, isqrt(-delta)+1):
+                        D, rem = divmod(delta, f*f)
+                        if rem or D % 4 not in (0, 1):
+                            continue
+                        assert gcd(f, N) == 1
+                        a, f1 = 0, f
+                        while f1 % p == 0:
+                            a += 1
+                            f1 //= p
+                        assert a <= j and r % p**a == 0
+                        r1 = r // p**a
+                        assert (r1*r1*N-4*p**(2*j+1-2*a)) % (f1*f1) == 0
+                        cases["total"] += 1
+                        cases["p-part"] += a > 0
+                        cases["even"] += f1 % 2 == 0
+                        cases["zero"] += r == 0
+    assert cases["total"] == 7329
+    assert all(cases[k] for k in ("p-part", "even", "zero"))
+    print("Conductor reductions", dict(cases))
+
+
+def truncation_exponents():
+    # Each piece is affine. Check both ends, including each jump in K.
+    pieces = 0
     for j in range(1, 41):
-        K, H = j+1, 2*j+2
-        Y = 2*j+F(j, K)
-        for f in (0, j, j+1):
-            size = min(j+2, H-f)
-            for term in (H-f, f+K*(H-Y)):
-                e = -2 + size*(1-F(1, 2*K)) - Y/2 + F(term, 2*K)
-                assert e <= 0
-                if (f == 0 and term == H) or (f == j and term == H):
-                    assert e == 0
-    for m in range(3, 44, 2):
-        for beta in (F(0), F(1, 8), F(1, 3), F(1, 2), F(59, 100), F(599, 1000)):
-            bound = F(2, 3)-F(10, 9)*beta
-            for theta in (F(0), bound/2, bound, F(2, 3)):
-                T = 1+theta/2
-                L = 1-3*beta/4+T/4
-                err = -F(3, 8)+5*beta/8+9*theta/16
-                assert theta/2 + (T+beta)/4-L/2 == theta/2+L/2-1+beta == err
-                cut = (1-beta)/2
-                assert L >= 2*cut
-                assert theta/2+max(-cut, beta-F(2, 3)) <= err
-                assert (err <= 0) == (theta <= bound)
-                assert (1+(1+theta)/m)/4 < 1-beta
-                # First trace with p up to X^(5/9), H=X^h, R_s=X^a.
-                h, p = 1-beta, (1+theta)/m
-                a = (h-(1+p)/4)*F(2, 5)
-                L0 = a+(1+p)/2
-                assert 0 < a <= h/2 and p <= F(5, 9)
-                assert a+L0/2-h == (1+p)/2-L0 == -a
-                assert beta-F(2, 3) < 0 and (p-1)/2 < 0
-                assert (err == 0) == (theta == bound)
-    for gamma in (F(1, 35), F(1, 13), F(1, 12)):
-        for w in (F(0), gamma, 2*gamma):
-            D = 2*gamma-w
-            base = -F(1, 4)+5*gamma/4+3*w/4
-            old = base+F(1, 6)+5*D/6
-            assert old == (35*gamma-1-w)/12
-            new = base+max(D, gamma/2+D/2)
-            assert new <= (13*gamma-1)/4
-            if not w:
-                assert new == (13*gamma-1)/4
-        assert ((13*gamma-1)/4 <= 0) == (gamma <= F(1, 13))
-        assert -F(1, 2)+5*gamma/2 < 0
-    assert F(1, 2)-F(1, 13) == F(11, 26)
+        alpha = F(2*j, 3*j+2) if j % 2 == 0 else F(2*j+1, 3*j+3)
+        K0 = ceil(F(3*j+2, 2))
+        assert alpha == max(F(j, K0), 1-F(j+2, 2*K0))
+        assert (alpha < F(j, j+1)) == (j > 1)
+        assert 2*j + alpha - F(j, 2) - 2 > 0 or j == 1
+        H = 2*j+2
+        def check(xi, K, size):
+            for delta in (F(0), F(1, 17)):
+                Y = 2*j + alpha + delta
+                for term in (H-xi, xi+K*(H-Y)):
+                    e = -2 + size*(1-F(1, 2*K)) - Y/2 + term/(2*K)
+                    assert e <= -delta/2, (j, xi, K, delta, e)
+
+        for xi in (F(0), F(j, 2)):
+            check(xi, K0, j+2-xi)
+        for K in range(1, ceil(F(j, 2)/alpha)+1):
+            for r in ((K-1)*alpha, min(K*alpha, F(j, 2))):
+                assert r/alpha <= K <= (r+2)/(2*(1-alpha))
+                check(j-r, K, j+2)
+            pieces += 1
+        for xi in (F(j), F(j+1)):
+            check(xi, 1, H-xi)
+    print("Conductor exponents j=1..40, middle affine pieces", pieces)
+
+
+def interval_exponents():
+    for beta in (F(0), F(1, 8), F(1, 3), F(1, 2), F(3, 5), F(13, 20), F(2, 3)):
+        h = 1-beta
+        limits = (F(2, 3)-10*beta/9, (8-12*beta)/17)
+        assert (max(limits) > 0) == (beta < F(2, 3))
+        for theta in {F(0), max(limits)/2, max(limits), F(2, 3), max(limits)+F(1, 99)}:
+            T = 1+theta/2
+            L2 = h+(T+beta)/4
+            L3 = 4*T/15+6*h/5
+            e2 = -F(3, 8)+5*beta/8+9*theta/16
+            e3 = -F(4, 15)+2*beta/5+17*theta/30
+            assert theta/2 + (T+beta)/4-L2/2 == theta/2+L2/2-h == e2
+            assert theta/2 + 2*T/9-L3/3 == theta/2+L3/2-h == e3
+            assert min(L2, L3) >= h
+            assert theta/2+max(-h/2, F(1, 3)-h) <= min(e2, e3)
+            assert (min(e2, e3) < 0) == (theta < max(limits))
+            assert (min(e2, e3) == 0) == (theta == max(limits))
+            # The integrated lattice estimate gains precisely when sqrt(v) > X^beta.
+            assert (beta/2-theta/2 < -theta/4) == (theta/2 > beta)
+        for m in range(3, 44, 2):
+            p = F(5, 3*m)
+            assert p <= F(5, 9) and (1+p)/15-2*h/5 < 0
     assert F(2, 3)-F(10, 27) == F(8, 27)
+    assert (8-12*F(3, 5))/17 == F(4, 85)
     assert sum(F(1, 3**b) for b in range(2)) == F(4, 3)
-    assert F(1, 4)+F(19, 25)-1 == F(1, 100)
-    assert 1+F(3, 2)*(F(1, 4)-1) == -F(1, 8)
-    for a in (F(1, 600), F(1, 528)):
-        for gamma in (F(0), a/2, a):
-            large = 12*a+(gamma+12*a)/2+max(12*a/24, gamma/8)-F(1, 24)
-            assert large <= -3*a
-            assert (large == -3*a) == (a == gamma == F(1, 528))
-            assert max(-12*a, gamma-13*a, -F(1, 2)+11*a) <= -12*a
-            assert F(19, 100)-F(1, 4)+gamma/2+5*a/4 <= -3*a
-            assert -F(1, 2)+gamma/2+2*a < gamma-a
-    print("exponents j=1..40, odd m=3..43, log 1/35 -> 1/13, power 1/528")
+    print("Interval exponents, both cutoffs, first trace and strict beta boundary")
+
+
+def band_exponents():
+    for gamma in (F(1, 13), F(1, 10), F(1, 9), F(1, 8)):
+        sigma = (1-9*gamma)/8
+        if gamma >= F(1, 9):
+            assert sigma <= 0
+            continue
+        assert 9*gamma+4*sigma < 1 and F(1, 2)-gamma > 0
+        for r in (F(0), gamma/2, gamma):
+            for w in (F(0), r, 2*r):
+                D = sigma+r-w/2
+                tail = -w/4+(r-D)/2
+                assert D >= sigma and tail == -sigma/2 < 0
+                base = -F(1, 4)+5*r/4+3*w/4
+                # Pay either D or sqrt(R D), then use the sqrt(w) mean.
+                off = base + max(D, r/2+D/2) - w/2
+                assert off <= -F(1, 4)+9*gamma/4+sigma < 0
+                for g in (F(0), r, r+1):
+                    for B in (F(0), r, r+1):
+                        Z = max(F(0), g+B-r)
+                        diag = max(F(0), g-r)+B-D-g-2*Z
+                        cross = max(F(0), g-r)+2*B-2*D-r-2*Z
+                        assert max(diag, cross) <= r-D-g
+    for gamma in (F(0), F(1, 528), F(1, 400), F(1, 356), F(1, 350)):
+        limit = (1+160*gamma)/516
+        assert (limit > gamma) == (gamma < F(1, 356))
+        assert limit > F(1, 528)
+        if limit < gamma:
+            continue
+        for a in ((gamma+limit)/2, limit):
+            rho = 3*a-gamma
+            assert rho >= 2*a >= 2*gamma
+            assert 172*rho+12*gamma == 516*a-160*gamma <= 1
+            assert (gamma-(rho-a))/2 == gamma-a
+            assert gamma-rho/2 <= gamma-a
+            assert gamma+(rho-a)-rho == gamma-a
+            large = 4*rho+(gamma+4*rho)/2+max(4*rho/24, gamma/8)-F(1, 24)
+            assert large == 37*rho/6+gamma/2-F(1, 24) <= -rho
+            assert (large == -rho) == (a == limit)
+            assert 27*rho < 1-4*rho and 2-3*rho > 9*rho
+            assert (2-3*rho)-(1-4*rho)-9*rho == 1-8*rho
+            assert max(-4*rho, gamma-9*rho/2, -F(1, 2)+4*rho) == -4*rho
+            assert -3*rho+rho == -2*rho and -4*rho/4 == -rho
+            assert -F(1, 2)+gamma/2 < gamma-a
+    print("Cubic band exponents, strict log 1/9 and power 1/356 boundaries")
 
 
 def short_sieve():
     count = 0
     for u in (7, 13, 22, 31, 43):
         X = u**6
-        for H in (u**3, u**4, u**5, X):
+        for H in (u**2, u**2+u, u**3, u**4, u**5, X):
             cut = isqrt(H)
             split = max(cut, u*u)
             def multiples(d):
@@ -364,7 +498,7 @@ def short_sieve():
                          for n in range(1, (X+H)//(split+1)**2+1))
             assert first+second == direct <= 6*(cut+u*u)
             count += 1
-    assert count == 20
+    assert count == 30
     print("short-window square sieve decompositions", count)
 
 
@@ -597,6 +731,29 @@ def manin(N, p, order=7):
     return list(map(int, out))
 
 
+def composite_traces():
+    """Compare the full weight-two trace with the newspace class-number formula."""
+    checks = old = zero = 0
+    for N in (6, 10, 14, 15, 21, 22, 26, 33, 34, 38):
+        assert squarefree(N)
+        for p in (3, 5, 7, 13):
+            if N % p == 0:
+                continue
+            top = 5 if p <= 5 else 3
+            symbols = manin(N, p, top)
+            for m in range(1, top+1, 2):
+                n = p**m
+                trace_value = hurwitz(4*n*N)/2 + sum(
+                    hurwitz(4*n*N-(r*N)**2) for r in range(1, isqrt((4*n-1)//N)+1))
+                trace_value -= (p*n-1)//(p-1)
+                assert trace_value == symbols[m], (N, p, m, trace_value, symbols[m])
+                checks += 1
+                old += genus(N) > newdim(N)
+                zero += newdim(N) == 0
+    assert (checks, old, zero) == (76, 37, 24)
+    print("Composite trace comparisons, with oldforms, empty newspace", checks, old, zero)
+
+
 def psi(t):
     return -8/(3*pi)*(1-t*t)**1.5
 
@@ -718,7 +875,13 @@ if __name__ == "__main__":
     local()
     degeneracy()
     traces()
-    exponents()
+    composite_traces()
+    projected_rows()
+    collisions()
+    conductors()
+    truncation_exponents()
+    interval_exponents()
+    band_exponents()
     short_sieve()
     stationary()
     sharp()
