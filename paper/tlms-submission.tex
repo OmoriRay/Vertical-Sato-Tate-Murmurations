@@ -1,0 +1,1522 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry},
+pdfauthor={omoriray}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textwidth}{5.85in}
+\setlength{\textheight}{8.65in}
+\calclayout
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ST}{\mu_{\rm ST}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title[Odd Fricke traces and vertical asymmetry]{Odd Fricke traces across the prime-power transition
+and vertical Sato--Tate asymmetry}
+\author{omoriray}
+\date{December 27, 2026 (v1.1.1)}
+\subjclass[2020]{Primary 11F30, 11F72; Secondary 11L05, 11N36, 11G05}
+\keywords{Murmurations, Fricke involution, vertical Sato--Tate distribution,
+quadratic large sieve, Kloosterman sums}
+\begin{document}
+\begin{abstract}
+Two Parseval identities characterize convergence of normalized vertical
+Sato--Tate asymmetry in ordinary and angular $L^2$. A nonzero cubic
+moment gives sharp lower bounds in both norms, in the uniform norm
+and in scaled first Wasserstein distance.
+For root-number-reflected newforms of fixed even weight at squarefree
+levels of size $X$, the ratio of the $m$th Chebyshev moment to the
+first tends to one for fixed odd $m\ge3$ when $p\to\infty$ and
+$p^m=o(X)$. On level intervals of length $X^{1-\beta}$,
+$0\le\beta<3/5$, the ratio decays by a power when
+$p^m/X\asymp X^\theta$ and $0<\theta<2/3-10\beta/9$.
+For primes of size $X$, the cubic Kloosterman expansion admits
+arbitrary logarithmic savings through $X^{1+\gamma}$ for
+$0<\gamma\le1/13$. An independent argument using the
+Fouvry--Kowalski--Michel estimate saves a power on
+$[X,X^{1+\gamma}]$ for $0<\gamma<1/528$.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Two scales for the same bias}
+The first odd moment measures a murmuration. Its value alone does
+not determine the imbalance between the two tails of a vertical
+distribution. We give spectral criteria for this imbalance and
+study the odd moments of the full newspace at squarefree levels.
+The prime-level variable in a moment of order $m$ enters the trace
+through $p^m/N$. Thus a prime small enough to leave the first
+moment close to its value at the origin can already lie well beyond
+the transition for the third moment.
+
+The effective position $p^m/X$ and the common lattice profile
+already occur in the literature. Section~\ref{comparison} compares
+the ranges after rescaling. Our three main results are unconditional.
+Theorem~\ref{th:a} expresses two discrepancy energies as sums of
+squares and relates them to transport. Theorem~\ref{th:b} locates
+the prime-power transition for each fixed odd mode, including on
+short level intervals. For $p\asymp X$, even $p^3/X$ has order
+$X^2$, outside that theorem. Theorem~\ref{th:c} averages over primes.
+In the cubic Kloosterman expansion it gives logarithmic savings
+through $X^{1+\gamma}$ for $0<\gamma\le1/13$ and, independently,
+a power saving from $X$ to $X^{1+\gamma}$ for $0<\gamma<1/528$
+by the Fouvry--Kowalski--Michel estimate.
+
+\subsection*{Methodology and AI Assistance Disclosure}
+omoriray directed the project and is the sole responsible author of this paper.
+OpenAI and Gemini assisted with mathematical research, drafting,
+internal adversarial auditing and computational verification.
+Section~\ref{checks} describes the finite checks. Internal review
+and finite computations do not constitute external peer review.
+
+\section{Discrete energies and transport}
+For a finite real measure on $[-1,1]$ put
+$F_\nu(t)=\nu([-1,t))+\nu\{t\}/2$. Write $R_*\nu$ for reflection
+and $A_\nu=F_{\nu-R_*\nu}$. Use Chebyshev polynomials
+$U_i(\cos x)=\sin((i+1)x)/\sin x$ and $T_i(\cos x)=\cos(ix)$,
+with continuous endpoint values. Put $B_i=\nu(U_i)$, $B=B_1\ne0$,
+and define
+\[
+ \begin{gathered} d\ST=\tfrac2\pi\sqrt{1-t^2}\,dt,\qquad
+ \rho=\frac{\nu-R_*\nu}{2B}-U_1\ST,\\
+ E=2F_\rho=A_\nu/B-\Psi,\quad
+ \Psi(t)=-\tfrac8{3\pi}(1-t^2)^{3/2}.\end{gathered}
+\]
+Indeed $d\Psi=2U_1\,d\ST$. Write $d_i=\rho(P_i)$ for the Legendre
+polynomial with $P_i(1)=1$, and $r_i=\rho(U_i)$.
+Then $\rho$ is odd, $r_1=r_{-1}=0$ by convention and orthogonality,
+and $r_i=B_i/B$ for odd $i\ge3$.
+
+\begin{theorem}\label{th:a}
+With norms on $(0,1)$ one has
+\begin{align}
+ \|E\|_2^2&=\sum_{h\ge1}\frac{|d_{2h-1}-d_{2h+1}|^2}{4h+1},
+ \label{ordinary}\\
+ \int_0^1\frac{|E(t)|^2}{\sqrt{1-t^2}}\,dt
+ &=\frac1\pi\sum_{i\ge1,\ i\ {\rm odd}}\frac{|r_i-r_{i-2}|^2}{i^2}.
+ \label{weighted}
+\end{align}
+Vanishing of either energy along a sequence is equivalent to
+$r_i\to0$ for every fixed odd $i\ge3$ together with uniform
+tightness of the corresponding series tails.
+Let $V=\|\rho\|_{\rm TV}$ and $2\rho=V(P-Q)$ be its Jordan
+decomposition into scaled probabilities. With zero cost for $V=0$,
+\[
+ VW_1(P,Q)=2\|E\|_1,\qquad V^{1/s}W_s(P,Q)\le2\|E\|_2^{1/s}
+ \quad(1\le s<\infty).
+\]
+Under bounded $V$, fixed-mode vanishing, weak convergence of $\rho$
+to zero, convergence to zero in any one finite $L^s$ norm of $E$,
+and vanishing of any one of these scaled transport costs are
+equivalent. Purely atomic probabilities can separate uniform from
+quadratic convergence, and without bounded variation can separate
+quadratic convergence from fixed modes and scaled first transport.
+\end{theorem}
+
+\begin{proof}
+Fubini gives $\int_{-1}^1 E q'=-2\rho(q)$, including endpoint masses.
+The even function $E$ has zero integral. Insert
+$(P_{2h+1}-P_{2h-1})/(4h+1)$ for $q$ and use Legendre Parseval,
+halving the full interval. In particular $d_3=5r_3/16$ gives
+$\|E\|_2\ge\sqrt5|r_3|/16$. In angular coordinates insert $T_i$,
+using $2T_i=U_i-U_{i-2}$ for $i\ge2$. The sine coefficients of
+$E(\cos x)$ on $(0,\pi)$ are $-2(r_i-r_{i-2})/(\pi i)$ for odd
+$i$ and zero otherwise. This proves \eqref{weighted}.
+Necessity follows from $r_i=-\int_0^1 EU_i'$ for odd $i$ and
+nonnegativity of the summands. Conversely truncate and then let
+the cutoff grow. Here tightness means the limsup of the tail
+tends to zero as its initial index increases.
+
+For the increasing quantile coupling, integrating the length of
+the segment between paired points counts exactly the difference in
+cumulative masses in absolute value at each cut. Every coupling
+pays at least this much. Bounding the $s$th power of length by
+$2^{s-1}$ times length gives the assertions. For bounded $V$,
+polynomial density gives weak convergence from the moments.
+The unit Lipschitz ball anchored at zero is compact in the uniform
+norm, so the integral against $\rho$ tends uniformly to zero on
+that ball. Integration by parts with derivative $\operatorname{sgn}E$
+recovers the first cost. Now use $|E|\le2V$ and
+$VW_1\le V^{1-1/s}V^{1/s}W_s$. For atomic $\nu$, singularity
+against the continuous part gives $V\ge8/(3\pi)$, so scaled
+convergence also gives ordinary Wasserstein convergence.
+
+For the examples place rectangular pulses of heights $c,-c$ and
+width $h$ at $1/4,3/4$, extend evenly and take midpoint jumps.
+Call the result $E_h$. Then $\rho_h=dE_h/2$ annihilates $U_1$,
+and $V=4c$, $VW_1=4hc$, $\|E_h\|_2^2=2hc^2$.
+Set $\sigma=U_1\ST+\rho_h$ and $\eta=(2\|\sigma\|_{\rm TV})^{-1}$.
+The probability $\eta(|\sigma|+\sigma)+\delta_0/2$ has first
+moment $\eta$ and precisely this residual. Move just its continuous
+part to cell midpoints on a mesh $\Delta=o(\eta)$. Bounded density
+of that part divided by $\eta$ gives cumulative and moment errors
+$O(\eta\Delta)$, hence normalized uniform error $O((1+c)\Delta)=o(1)$.
+For $c=1$ variation stays bounded and uniform convergence fails.
+For $c=h^{-1/2}$ the first cost and fixed moments tend to zero
+while the squared norm tends to two. These are examples among
+measures, with no arithmetic realization assumed.
+\end{proof}
+
+\begin{proposition}[Sharp cubic bounds]\label{sharp}
+For prescribed $r_3=r\ne0$ the following constants are individually
+best possible, even as infima over finitely supported probabilities:
+\begin{align*}
+ \|E\|_2&\ge\frac{\sqrt5}{16}|r|,&
+ \left(\int_0^1\frac{E^2\,dt}{\sqrt{1-t^2}}\right)^{1/2}
+ &\ge\frac{|r|}{3\sqrt\pi},\\
+ \|E\|_\infty&\ge |r|/6,& VW_1(P,Q)&\ge |r|/6.
+\end{align*}
+\end{proposition}
+\begin{proof}
+Keep the $h=1$ and $i=3$ terms of \eqref{ordinary} and
+\eqref{weighted}, respectively. The corresponding single modes are
+$E(t)=-5rP_2(t)/16$ and $E(\cos x)=-2r\sin(3x)/(3\pi)$.
+They have zero mean in $dt$ and the required moment by orthogonality
+(use $dt=-\sin x\,dx$ in the second case).
+Since $U_3'=24t^2-4$, for any constant $c$ we have
+\[
+ r=-24\int_0^1 E(t)(t^2-c)\,dt.
+\]
+At the median $c=1/4$ the integral of $|t^2-c|$ is $1/4$.
+The step $(r/6)\operatorname{sgn}(1/2-t)$ attains the uniform bound.
+At $c=1/2$ the multiplier has supremum $1/2$, giving
+$|r|\le12\|E\|_1=6VW_1$. Equality is impossible since
+$|t^2-1/2|<1/2$ in the interior. On $[0,h]$ and $[1-h,1]$
+put opposite pulses of first height $r/(24h(1-h))$, zero elsewhere,
+$0<h<1/2$. The difference of the two integrals of $t^2$ is
+$-h(1-h)$, so the moment is exact and $VW_1=|r|/(6(1-h))$.
+
+Extend each example evenly, then by zero outside $[-1,1]$, taking
+midpoint values at all jumps. These functions have bounded variation.
+Thus $\rho=dE/2$ is odd with $\rho(U_1)=0$, and the probability
+construction above with $\sigma=U_1\ST+\rho$ realizes $E$.
+Retain its atoms. In each closed mesh cell replace the continuous
+mass by at most three positive point masses preserving its mass and
+its $U_1,U_3$ integrals. This follows from the convex hull theorem
+in the plane applied to $(U_1,U_3)$ on that cell. Both $B$ and $r$
+are unchanged. Only the cells touching a cut can affect its cumulative
+value, so the error is bounded by twice the maximal continuous mass of a cell, which
+tends to zero. Uniform approximation for each fixed example implies
+convergence of both quadratic norms and $2\|E\|_1$ as well.
+\end{proof}
+
+\section{The Fricke trace and the transition}
+Take squarefree $N>1$ in $[X,2X]$, trivial character, fixed even
+$k\ge2$, and a fixed nonnegative function $W$ of bounded variation
+on $[1,2]$, with $I=\int_1^2 uW(u)\,du>0$. Sum over normalized
+newforms counting each embedding. Write $\epsilon_f$ for the Fricke
+sign, $w_f=(-1)^{k/2}\epsilon_f$, $\lambda_f(n)=a_f(n)n^{-(k-1)/2}$.
+For an odd prime $p\nmid N$, $pN>4$, the Hecke relation gives
+$\lambda_f(p^m)=U_m(\lambda_f(p)/2)$ and the argument belongs to
+$[-1,1]$ by Deligne \cite{del}. Define
+\[
+ \begin{gathered}D=\sum_N W(N/X)\dim S_k^{\rm new}(N),\quad
+ S_m(N)=\sum_f w_f\lambda_f(p^m),\\
+ M_m=D^{-1}\sum_{p\nmid N}W(N/X)S_m(N).\end{gathered}
+\]
+The denominator includes bad levels. Any indicator window for $W$
+is a fixed compact subinterval of $[1,2]$ of positive length,
+except for the explicitly shrinking window below. These are odd moments of the
+atoms at $w_f\lambda_f(p)/2$. For even indices reflection leaves
+the polynomial unchanged.
+
+\begin{theorem}\label{th:b}
+Fix $m=2j+1\ge3$, $n=p^m$, $v=n/X$.
+If $v\to0$, then $M_m/M_1=\sum_{b=0}^jp^{-b}+o(1)$.
+For fixed $p=m=3$ the limit is $4/3$.
+In particular for $p\to\infty$ and $p^m\le X^{1-\delta}$ with
+fixed $\delta>0$ the limit is one. For $1\le v\le X^{2/3}$,
+\[
+ |M_m/M_1|\ll_\eps v^{-1/4}+X^{-3/8+\eps}v^{9/16}.
+\]
+An independent estimate replaces the second term by
+$X^{-1/5+\eps}v^{3/5}$. Thus for $v\asymp X^\theta$ the open
+ranges of power decay are respectively $0<\theta<2/3$ and
+$0<\theta<1/3$. For $W\in C_c^\infty((1,2))$ the first term
+can be replaced by $v^{-1/2+\eps}$.
+
+With natural counting on $[X,X+H]$, $H=X^{1-\beta}$,
+$0\le\beta<3/5$, the same small-scale formula holds. For
+$1\le v\le X^{2/3}$ we have $M_1\gg X^{-1/2}$ and
+\begin{equation}\label{short}
+ |M_m/M_1|\ll_\eps v^{-1/4}+X^{-3/8+5\beta/8+\eps}v^{9/16}.
+\end{equation}
+This gives power decay for $0<\theta<2/3-10\beta/9$, in particular
+for $0<\theta<8/27$ at $H=X^{2/3}$. All parameters $k,m,\beta$
+are fixed. No smooth-window gain is asserted in \eqref{short}.
+\end{theorem}
+
+\subsection{Exact centering}
+Allow also $j=0$. Put $R=2\sqrt{n/N}$, $\Delta=(rN)^2-4nN$,
+$\iota=\ind_{k=2}$ and $Q_k=(-1)^{k/2-1}U_{k-2}$.
+For Hurwitz numbers including imprimitive forms, $H(3)=1/3$,
+$H(4)=1/2$, the Eichler--Selberg formula in the Fricke form of
+Skoruppa--Zagier \cite[p.~133, (7)]{sz} gives
+\begin{equation}\label{trace}
+ \sqrt n S_m=\tfrac12\sum_{|r|<R}Q_k(r/R)H(-\Delta)-\iota\sigma_1(n).
+\end{equation}
+Indeed take $n_1=N,n_2=1$ there. The square term vanishes and
+$nN$ is nonsquare. At old level $M\mid N$, $M<N$, the lifts indexed
+by $d$ and $N/(Md)$ are exchanged, with no fixed lift.
+The homogeneous coefficient of $z^{k-2}$ in
+$(1-rNz+nNz^2)^{-1}$ times $N^{1-k/2}$ equals
+$n^{k/2-1}U_{k-2}(r/R)$. Applying the root sign and Hecke
+normalization yields \eqref{trace}.
+
+For $\Delta<0$ let $\chi_D$ denote the Kronecker character and put
+\begin{equation}\label{extension}
+ \A(N,r)=\sum_{\substack{e^2\mid\Delta,\ (e,Np)=1\\
+ \Delta/e^2\equiv0,1\bmod4}}\frac1e
+ \sum_{(l,p)=1}\frac{\chi_{\Delta/e^2}(l)}l,\quad
+ F(r)=\frac{\sqrt{|\Delta|}}\pi\A(N,r).
+\end{equation}
+The quadratic class number formula \cite{ik} with all orders
+included gives $F$ by deleting the local $p$ factor from $H$.
+At primes dividing squarefree $N$ the polynomial
+$x^2-rNx+nN$ is Eisenstein, hence the order is maximal there,
+including at two. Put $Z=H(4pN)/2$ and $G=\frac12\sum_{|r|<R}Q_k(r/R)F(r)$.
+For $r\ne0$, $pN>4$ implies $v_p(r)\le j$. Removing this square
+power leaves a split discriminant at $p$. Its local value $p/(p-1)$
+is fixed by the conductor recursion $a\mapsto1+a/p$.
+At zero the local fundamental character is ramified and $Q_k(0)=1$.
+The zero contributions before and after deletion are
+$\sigma_1(p^j)Z$ and $p^j Z$. Consequently
+\begin{equation}\label{center}
+ \sqrt n S_m=\frac p{p-1}(G-\iota n)+\frac{\iota-Z}{p-1}.
+\end{equation}
+For $j\ge1$, the terms $p\mid r$, $r\ne0$, descend with unchanged
+$r/R$ and class number multiplier $p$. Thus
+$\sqrt n(S_m-S_{m-2})=L_m+Z-\iota(1+n)$, where $L_m$ is the
+sum in \eqref{trace} over $0<r<R$ with $p\nmid r$, without the
+factor $1/2$.
+In particular the cubic coprime sum must compensate the first
+moment for cubic cancellation.
+
+If $4n<X$ only zero survives. Dividing the two zero formulas gives
+the stated geometric sum exactly for $k>2$. In weight two Siegel's
+class number lower bound \cite{ik} gives an additional
+$O_\eps((pX)^\eps\sqrt v)$ for $v\le X^{-\delta}$, with ineffective
+constant, since $Z\gg_\eps(pN)^{1/2-\eps}$. The general small
+scale follows below. For the good-level atoms $r_3=M_3/M_1$. When $p^3=o(X)$,
+Proposition~\ref{sharp} gives four positive lower limits, at least
+the displayed constants for $p\to\infty$ and those constants times
+$1+1/p$ for fixed $p$. Sharpness concerns abstract measures.
+
+
+\section{An absolute average tail}
+Fix a smooth $0\le H_0\le1$ on $[0,\infty)$ equal to one through
+one and zero from two onwards. Write $\A_{\le L}$ for
+\eqref{extension} with the multiplier $H_0(l/L)$. We use
+\eqref{extension} as a definition also at nonsquarefree levels,
+without extending the trace identity.
+
+\begin{lemma}\label{tail}
+Suppose $1\le v\le X^{2/3}$, $T=X\sqrt v$, $d^2\le2X$, $p\nmid d$,
+and $1\le L\le X^C$ for fixed $C$. Then
+\[
+ \sum_{\substack{X\le N\le2X,\ d^2\mid N,\ p\nmid N\\r\in\Z,\ \Delta<0}}
+ |\A(N,r)-\A_{\le L}(N,r)|
+ \ll_\eps X^\eps\frac{T^{5/4}}{d^2\sqrt L}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Delta/d^2=D_0 f^2$ with $D_0$ fundamental. This is a
+discriminant since it equals $(rN/d)^2-4n(N/d^2)$.
+Every allowed $e$ divides $df$ by the conductor description,
+and $(e,d)=1$ gives $e\mid f$, also at two.
+Moreover $e^2\mid4n-r^2N$, so $e\le2\sqrt n$.
+For fixed $d,D_0,f$, $N$ divides $|d^2D_0f^2|$ and admits at most
+two $r$. This gives multiplicity $O_\eps(X^\eps)$.
+The total sample count is $O(T/d^2)$.
+
+We use the following estimate for the largest partial sum of each quadratic character. For $P_M(D_0)=\max_{y\le M}|\sum_{u\le y}\chi_{D_0}(u)|$,
+$M\ge1$, and fixed integer $K\ge1$,
+\begin{equation}\label{prefix}
+ \sum_{|D_0|\le D}^{\rm fund}P_M(D_0)^{2K}
+ \ll_{\eps,K}(DM)^\eps(D+M^K)M^K .
+\end{equation}
+Round $M$ up to a power of two. A prefix uses at most one aligned
+interval per scale. Apply the power mean inequality across scales
+and sum over all intervals at each scale. The $K$th power on an
+interval has nonnegative product coefficients $c_I(a)$ with
+$\sum_I c_I(a)\le\tau_K(a)$ at that scale. Heath-Brown's inequality
+\cite[Corollary 2]{hb} bounds the second moment by
+$(DM)^\eps(D+O_K(M^K))$ times the sum over pairs with square
+product. Summed over the intervals this last sum is at most
+\[
+ \ll_{K,\eps} M^\eps\sum_{s\ll_K M^K}
+ \left\lfloor (2M)^{K/2}/\sqrt s\right\rfloor^2
+ \ll_{K,\eps}M^{K+2\eps},
+\]
+by grouping by squarefree part. Shrinking $\eps$ absorbs logarithms.
+
+For $f\asymp F$ put $A\asymp T/(dF)$ large enough that
+$|D_0|\le A^2$, $A\ge1$. Inclusion-exclusion writes $l=tu$ with
+$t\mid\rad(pdf/e)$ and coefficient $\mu(t)\chi_{D_0}(t)/(et)$
+against $\chi_{D_0}(u)/u$. Each sample uses at most $X^{o(1)}$
+pairs. We take their maximum within dyadic classes before taking
+norms. For $L<A$ telescope the smooth cutoffs from $L$ to a scale
+comparable with $A$. At scale $B$ and $t\asymp t_0$ partial
+summation bounds each nonempty block by $O(P_{O(B/t_0)}/B)$,
+dropping $1/e$. Indeed the weight has size plus variation $O(1/B)$.
+By \eqref{prefix} with $K=2$ its fourth norm over discriminants
+is $\ll X^\eps A^{1/2}/\sqrt{Bt_0}$.
+
+For the remaining tail at $B=\max(A,L)$ put
+$g(x)=(1-H_0(|x|))/x$, $g(0)=0$, and
+$\widehat g(y)=\int g(x)\ee(-xy)\,dx$ with
+$\ee(x)=\exp(2\pi i x)$, using symmetric limits.
+For $D=|D_0|$ the primitive character is odd. Poisson summation
+in residue classes gives
+\begin{equation}\label{dual}
+ \sum_{u\ge1}\frac{\chi_{D_0}(u)}{tu}(1-H_0(tu/B))
+ =\frac{\tau(\chi_{D_0})}{2tD}\sum_{h\ne0}
+ \overline{\chi_{D_0}(h)}\widehat g(hB/(Dt)).
+\end{equation}
+Here $|\tau(\chi_{D_0})|=\sqrt D$. Insert an even smooth cutoff
+at infinity first. Oddness kills frequency zero and the second
+derivatives have uniformly bounded integral, allowing passage to
+the limit at nonzero frequencies. The original series converges
+by periodic cancellation. The sine integral bounds $\widehat g$
+near zero. On each open half-line its derivative decays rapidly
+since $xg=1-H_0(|x|)$, and repeated integration by parts gives
+rapid decay at infinity.
+
+For $D\asymp D'$ take $M=D't_0/B$. Partial summation on the two
+half-lines uses the same prefix majorant for every $t$ in the
+class, then prefixes of length $O(2^iM)$ with arbitrarily rapid
+dyadic decay. For $M<1$ start at one with gain $M^J$ for any
+fixed $J$. The factors $2^{O(i\eps)}$ in \eqref{prefix} are
+absorbed. The fourth norm is bounded by
+\[
+ \frac{X^\eps}{t_0\sqrt{D'}}(A^2+M^2)^{1/4}M^{1/2}
+ \ll X^\eps\left(\frac{\sqrt A}{\sqrt{Bt_0}}+
+ \frac{\sqrt{D'}}B\right)\ll X^\eps\sqrt{A/B}.
+\]
+Thus no sum over all possible integers $t$ is needed.
+For fixed $f$ the fourth moment is $O(X^\eps A^2/L^2)$.
+Multiplicity and H\"older give for this dyadic class
+\[
+ X^\eps(T/d^2)^{3/4}(FA^2/L^2)^{1/4}
+ \ll X^\eps\frac{T}{d^2\sqrt L}(T/F)^{1/4}.
+\]
+Summing proves the lemma. Dividing the discriminant by $d^2$
+before applying the sieve is essential to this dependence on $d$.
+\end{proof}
+
+\section{Complete means and the limiting profile}
+Write $d_S=1/\zeta(2)$, $\kappa=\prod_\ell(1-1/(\ell(\ell+1)))$,
+where $\ell$ always runs over primes. Define
+\begin{align*}
+ c_\ell(r)&=1+\frac{\ell}{\ell+1}
+ \begin{cases}1/(\ell^2-1),&\ell\mid r,\\
+ -1/((\ell-1)(\ell^2-1)),&\ell\nmid r,\end{cases}\\
+ C^{[p]}(r)&=\prod_{\ell\ne p}c_\ell(r),\qquad
+ f_k(x)=Q_k(x)\sqrt{(1-x^2)_+},\\
+ G_k^{[p]}(y)&=\pi^{-1}\sum_{r\in\Z}C^{[p]}(r)f_k(r/(2\sqrt y))
+ -\iota\sqrt y .
+\end{align*}
+Use $C,G_k$ without superscript for the full products.
+For $1\le v\le X^{2/3}$ we prove the following quantitative
+estimate for the transition range of Theorem~\ref{th:b}.
+\begin{equation}\label{profile}
+ \sqrt X M_m=
+ \frac{12p^2}{(k-1)\kappa(p^2-1)}
+ \frac{\int_1^2\sqrt u W(u)G_k^{[p]}(v/u)\,du}{I}
+ +O_\eps(X^{-3/8+\eps}v^{9/16}).
+\end{equation}
+
+\subsection{Completion at fixed index}
+Expand $\mu^2(N)=\sum_{d^2\mid N}\mu(d)$ on the complete extension
+before inserting cutoffs $L_d$. At fixed $r,d,e$ the conditions
+on $N$ apart from $p\nmid N$ occupy $O(1)$ classes modulo
+$8d^2e^2$. Indeed $(d,ep)=(e,p)=1$ is necessary. At odd primes
+of $e$ the congruence $r^2N=4n\bmod e_{\rm odd}^2$ forces $r$
+to be a unit and specifies one class. If $2^b\parallel e$ with
+$b\ge1$, $N$ is odd and $r$ even. For $b\ge2$ one has
+$(r/2)^2N=n\bmod 2^{2b-2}$, leaving boundedly many lifts.
+Subtract the multiples of $p$ by multiplying the progression step
+by $p$, which is prime to $l$.
+
+For each odd $\ell\mid l$, a factor of $d$ forces character zero.
+At $\ell\mid e$ the divided polynomial is nonconstant linear
+modulo $\ell$ in the progression parameter since the derivative
+at the unit root is $4n$. Elsewhere one gets a nonconstant linear
+or separable quadratic polynomial. For an odd exponent of $\ell$
+the complete additive twists cost $O(\sqrt\ell)$ by Gauss expansion
+and the Weil bound \cite{ik}. For an even positive exponent they
+cost at most $\ell$. Completing on $\rad(l_{\rm odd})$ by the
+geometric series bound gives error $O_\eps(l^{1/2+\eps})$ on
+every interval, including period one. The sign at two was fixed
+in the initial progression. Summing with $1/(el)$ gives error
+$\ll X^\eps\sum_d\sqrt{L_d}$ per $r$. Only now insert the
+weight $\sqrt{N/X}W(N/X)f_k(r/R)$ by partial summation.
+Its variation is bounded uniformly since $r/R$ is monotone and
+$f_k$ has bounded variation.
+
+\subsection{Recovering the means}
+Remove the density $d^{-2}$ and denote by $m_d(e,l)$ the complete
+mean of the remaining character with all conditions including
+$p\nmid N$. For fixed small $\eps>0$ we need both estimates
+\begin{equation}\label{means}
+ \sum_{e,l}\frac{|m_d(e,l)|}{(el)^{1/2+\eps}}\ll_\eps1,\qquad
+ \sum_{e,l}\frac{|m_d(e,l)|}{l}\ll1.
+\end{equation}
+Absolute values are taken after averaging. At odd $\ell\nmid pd$
+and $v_\ell(e)=0$ the odd positive powers of the character have
+mean of magnitude at most $1/\ell$ by the quadratic sum, and
+even powers cost one. For $v_\ell(e)=b>0$ the density is at most
+$\ell^{-2b}$. At $\ell\mid d$ only the constant term survives.
+The prime two has density $O(2^{-2b})$ for $b\ge2$ and a convergent
+geometric sum over powers in $l$. Other parts of $e$ divide by
+unit squares, so the Chinese remainder theorem applies.
+The local excesses at odd primes are respectively
+$O(\ell^{-3/2-\eps}+\ell^{-1-2\eps}+\ell^{-5/2-\eps})$ and
+$O(\ell^{-2})$. Restore first $l$, then $e>2\sqrt n$, then the
+full square sieve in the means. In the scale $\sqrt X M_m$ the
+cost is at most
+\[
+ X^\eps\sqrt v\left(
+ \sum_{d\le\sqrt{2X}}\frac{L_d^{-1/2}+n^{-1/2}}{d^2}+X^{-1/2}\right).
+\]
+
+The resulting density is $d_Sp/(p+1)$. At $\ell\ne p$ set $N=nu$
+locally. The discriminant up to unit squares is $u(r^2u-4)$.
+Conditional on squarefreeness, valuation one has probability
+$1/(\ell+1)$ and local factor one. For odd $\ell$ and unit $u$,
+if $\ell\mid r$ the two signs balance and give $\ell^2/(\ell^2-1)$.
+Otherwise the first sign mean is $-1/(\ell-1)$ and the nonzero
+probability is $(\ell-2)/(\ell-1)$. The terms with $\ell\nmid e$
+give $1-2/((\ell-1)(\ell^2-1))$. Lifting the simple root through
+$\ell^2$ adds $M/(\ell^2(\ell-1))$, since the quotient is uniform
+and the mean for a uniform discriminant satisfies
+$M=1+(1-1/\ell)/(\ell^2-1)+M/\ell^3=\ell^2/(\ell^2-1)$.
+This yields $c_\ell(r)$.
+
+At two, odd $u,r$ give discriminant $5\bmod8$ and factor $2/3$.
+For $r=2a$ write the discriminant as $4t$, $t=u(a^2u-1)$.
+The odd derivative gives uniform $t$ in its parity class.
+For odd $t$ half permit division by four with balanced resulting
+signs, giving $1+(1/4)(4/3)=4/3$. For even $t$ half permit division,
+giving $1+M/4$ where $M$ is the mean for unrestricted $t$ in $4t$.
+Averaging the two cases gives $M=4/3$, again as asserted.
+
+\subsection{Normalization and two independent errors}
+The dimension formula and oldform inversion \cite{martin} give
+$(k-1)\varphi(N)/12+O_{k,\eps}(N^\eps)$ at squarefree level.
+Removing $\zeta(s)$ from the series of $\mu^2(N)\varphi(N)/N$
+leaves factors $1-z/\ell-(1-1/\ell)z^2$, $z=\ell^{-s}$,
+absolutely convergent for $\Re s>1/2$. Convolution and partial
+summation give $D=(k-1)d_S\kappa X^2 I/12+O(X^{3/2+\eps})$.
+The good-level count has interval error $O(\sqrt X)$ by the
+square sieve. Thus normalization costs $O(X^{-1/2+\eps}\sqrt v)$.
+The factor $p/(p-1)$ in \eqref{center} combines with the density
+ratio on both terms. The last correction costs
+$O(X^\eps p^{-j-1})$ by the elementary class number upper bound.
+
+Take $L_d=L_*/d^2$, $L_*=XT^{1/4}$. Lemma~\ref{tail} after
+division by $X$ and the completion error summed over $O(\sqrt v)$
+indices give together
+\[
+ \ll X^\eps\sqrt v\left(T^{1/4}/\sqrt{L_*}+\sqrt{L_*}/X\right)
+ \ll X^{-3/8+\eps}v^{9/16}.
+\]
+Both sums over $d$ are harmonic. This proves \eqref{profile}.
+Independently, truncate first on squarefree levels at $L_0$.
+P\'olya--Vinogradov \cite{ik} after removing imprimitive factors
+gives error $\ll X^\eps X\sqrt v/L_0$ per sample.
+The truncated extension is $O(X^\eps)$, so one may now restrict
+$d\le R_s$. Before normalization the three costs per $r$ are
+\[
+ X^\eps\left(X^2\sqrt v/L_0+X/R_s+R_s\sqrt{L_0}\right).
+\]
+Use $L_0=X^{6/5}v^{2/5}$, $R_s=X^{1/5}v^{-1/10}$.
+Restoring means by \eqref{means} costs no more. Multiplication
+by $\sqrt v/X$ gives $X^{-1/5+\eps}v^{3/5}$.
+
+\subsection{Summing the lattice and dividing}
+Write $C^{[p]}(r)=C^{[p]}(1)\sum_{d\mid r}g(d)$, where $g$ is
+multiplicative on squarefree integers and zero elsewhere,
+$g(p)=0$, $g(\ell)=c_\ell(0)/c_\ell(1)-1=O(\ell^{-2})$ otherwise.
+Include every $d$ at zero. The residue mean of $c_\ell$ is one,
+so the integral terms at spacing $h=d/(2\sqrt y)$ sum to
+$\iota\pi\sqrt y$ by semicircle orthogonality. The unscaled
+lattice error is $O_k(\min(1,\sqrt h))$. For $h\le1$ the endpoint
+cells cost $O(\sqrt h)$ and interior midpoint errors sum to
+$O(h^2\sum_{j\ge1}(jh)^{-3/2})$. For $h>1$ count directly.
+Thus $G_k^{[p]}(y)\ll_k y^{-1/4}$.
+For smooth $W$ integrate first. The function
+$\int\sqrt u W(u) f_k(x\sqrt u)\,du$ is smooth with compact
+support, by $s=x^2u$ away from zero. Poisson gives
+$O_A(\min(1,h^A))$ and $\sum |g(d)|d^{1-\eps}\ll_\eps1$
+gives the improved estimate.
+
+In the asserted transition range $X^{1/m}\le p\le X^{5/(3m)}=o(X)$.
+For $n=p$ only $r=0$ remains. Repeat the fixed-index interval
+argument with $L_0=X^{6/5}$, $R_s=X^{1/5}$, $e\le2\sqrt p$.
+The error is $O(X^\eps(X^{-1/5}+p^{-1/2})+\iota\sqrt{p/X})$,
+and hence
+\[
+ \sqrt X M_1\longrightarrow
+ \frac{12C(0)}{(k-1)\kappa\pi I}\int_1^2\sqrt u W(u)\,du>0 .
+\]
+This also works for $X^{1/(2m)}\le p=o(X)$, completing the
+small-scale division in weight two by the zero formula.
+For $v\to v_0>0$ fixed the proof of \eqref{profile} works with
+constants depending on a lower bound for $v$. Continuity gives
+the limit with $G_k$ in place of $G_k^{[p]}$ and with the factor $p^2/(p^2-1)$ replaced by one. Divide by the displayed first limit to obtain the
+ratio.
+
+\subsection{Short level intervals}
+Take the indicator of $[X,X+H]$ in the level variable and put
+\[
+ A_m=\frac1{H\sqrt X}\sum_{p\nmid N}^{\rm sf} S_m(N),
+ \quad J_H(F)=\frac1H\int_X^{X+H}\sqrt{t/X}\,F(t/X)\,dt .
+\]
+Write $b_H=H^{-1/2}+X^{1/3}/H$. These sums use the indicated interval.
+Then $M_m/M_1=A_m/A_1$. We first count pairs $(N,d)$ with
+$d^2\mid N$ and $d>D_1$, $1\le D_1\le\sqrt H$.
+Up to $D_2=\max(\sqrt H,X^{1/3})$ sum $H/d^2+1$.
+Beyond $D_2$ write $N=ad^2$. Each $a\le2X/D_2^2$ allows
+$O(1+H/\sqrt{Xa})$ choices by differencing square roots.
+Thus the total is
+\[
+ \ll H/D_1+D_2+X/D_2^2+H/D_2\ll H/D_1+X^{1/3}.
+\]
+This applies also to subintervals with the same upper bound.
+At $D_1=\sqrt H$ it gives the good squarefree density
+$d_Sp/(p+1)$ with error $O(b_H)$ after division by $H$,
+by counting multiples of $d^2$ and $pd^2$ for $p\nmid d$.
+
+For comparison with dimension-normalized results one also has
+\begin{equation}\label{shortdim}
+ D/(HX)=\frac{(k-1)d_S\kappa}{12}(1+H/(2X))
+ +O_\eps(X^\eps b_H).
+\end{equation}
+Indeed expand $\varphi(N)/N=\sum_{a\mid N}\mu(a)/a$ alongside
+the square sieve up to $\sqrt H$. Counting multiples of
+$\lcm(a,d^2)$ for $a\le2X$ costs $O(\sqrt H\log X)$ in rounding.
+The absolute density sum at each $d$ is
+$\sum_a(a,d^2)/(a^2d^2)\ll\tau(d^2)/d^2$ by divisor grouping.
+Restoring $a>2X$ costs $O(\sqrt H/X)$ in density by $\lcm(a,d^2)\ge a$.
+The same Euler factors as above, the pair bound and partial summation
+with $N/X$ prove \eqref{shortdim}.
+
+For $1\le v\le X^{2/3}$ put $T=X\sqrt v$ and expand the square sieve in \eqref{extension}.
+There $\A\ll X^\eps$ by periodic cancellation beyond the character
+period (and inclusion-exclusion at $p$), with a harmonic bound
+before it. Thus $d>\sqrt H$ costs $O(X^\eps\sqrt v\,b_H)$ in $A_m$.
+For $d\le\sqrt H$ the sample count in Lemma~\ref{tail} is now
+$O((H/d^2+1)\sqrt v)=O(TX^{-\beta}/d^2)$. The discriminant range,
+multiplicity and fourth moment are unchanged. Hence H\"older
+multiplies the earlier bound by $X^{-3\beta/4}$.
+Take $L_d=L_*/d^2$ with $L_*=H(TX^\beta)^{1/4}\ge H$.
+Completion has the same absolute error on every subinterval.
+After division by $H$ the tail and completion cost
+\[
+ \ll X^\eps\sqrt v\left((TX^\beta)^{1/4}/\sqrt{L_*}
+                 +\sqrt{L_*}/H\right)
+ \ll X^{-3/8+5\beta/8+\eps}v^{9/16}.
+\]
+Restoring the means by \eqref{means}, counting good levels and
+including the last term of \eqref{center} cost at most
+$X^\eps[\sqrt v(L_*^{-1/2}+n^{-1/2}+b_H)+p^{-j-1}]$.
+Both $-1/2+\beta/2$ and $-2/3+\beta$ are at most
+$-3/8+5\beta/8$, and $p^{j+1}\ge\sqrt X$. We obtain
+\[
+ A_m=\frac{d_Sp^2}{p^2-1}J_H\big(u\mapsto G_k^{[p]}(v/u)\big)
+        +O_\eps(X^{-3/8+5\beta/8+\eps}v^{9/16}).
+\]
+The pointwise lattice estimate makes the main term $O(v^{-1/4})$.
+
+For $X^{1/(2m)}\le p\le X^{5/9}$ only zero occurs at order one.
+Set $R_s=(H/(pX)^{1/4})^{2/5}$ and $L_0=R_s\sqrt{pX}$.
+Then $R_s\le\sqrt H$ and $R_s$ grows by a positive power since
+$(pX)^{1/4}\le X^{7/18}$ and $H>X^{2/5}$.
+The single-index P\'olya--Vinogradov, square sieve and completion
+costs after averaging are, up to $X^\eps$,
+\[
+ \sqrt{pX}/L_0,\qquad R_s^{-1}+X^{1/3}/H,\qquad
+ R_s\sqrt{L_0}/H=R_s^{-1}.
+\]
+Use the pair bound with $D_1=R_s$ here. Restoring the means,
+including centering, costs
+$O(X^\eps(p^{-1/2}+L_0^{-1/2}+R_s^{-1})+\sqrt{p/X})$.
+Consequently
+\[
+ A_1=\frac{d_Sp^2 C^{[p]}(0)}{\pi(p^2-1)}J_H(1)+o(1)\gg1 .
+\]
+This covers the full transition since $p\le X^{5/(3m)}$.
+It proves \eqref{short} and, with \eqref{shortdim}, positivity
+on the claimed scale. For $v=o(1)$ the zero formula now gives
+error $O(\sqrt v)$ in weight two above $X^{1/(2m)}$ by division
+by $A_1$. Below it the previous Siegel estimate applies to each
+good level, and the density estimate ensures such levels exist.
+This completes Theorem~\ref{th:b}.
+
+\subsection{Comparison on a common scale}\label{comparison}
+Use $\sqrt X$ times the naturally averaged $w_f\lambda_f(p^m)$,
+with $v=p^m/X$. Thus divide a $p^{m/2}$-weighted formula by
+$\sqrt v$. For even $m$ this is a signed trace only.
+Write $H\sim X^{1-\beta}$ and $v\ll X^\alpha$ in the first
+three rows, with $p\to\infty$. We give sufficient subranges and suppress $X^\eps$
+in the errors. The theorem numbers and ranges refer to the cited
+arXiv versions. Each row measures the error about its own main term.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\hline
+Source & Weight, order & Window and growth & Rescaled error\\
+\hline
+Zubrilina \cite[Th.~1]{zub} & even, $1$ &
+ $0<\alpha<1/11$ & $(X^{-c}+p^{-1})/\sqrt v$\\
+ & & $2\alpha<\beta<(4-18\alpha)/13$ & \\
+Kundu--M\"uller \cite[Th.~8.1]{km} & $2$, $2$ &
+ $0<2\alpha<\beta<2/11$ & $(X^{\alpha-\beta/2}+p^{-1})/\sqrt v$\\
+Hua--Mok \cite[Th.~4.1]{hm} & $2$, $m\ge2$ &
+ $0<2\alpha<\beta<1/8$ & $X^{\alpha-\beta/2}/\sqrt v$\\
+ & & $(m-1)\alpha<1$ & $+(1+v)/(p\sqrt v)$\\
+Cardi \cite[Th.~1.2]{cardi} & $k\asymp K$, $1$ &
+ $H\asymp X$, $v\asymp K^2$ & $X^{-c}/\sqrt v$\\
+Theorem~\ref{th:b} & even, odd $m\ge3$ &
+ $0\le\beta<3/5$ & $X^{-3/8+5\beta/8}v^{9/16}$\\
+ & & $1\le v\le X^{2/3}$ & \\
+\hline
+\end{tabular}
+\end{center}
+Here $c>0$ depends on the range. The first three formulas include
+bad levels. With the same all-level denominator, deleting their
+numerator adds $O((p^{-1}+H^{-1})/\sqrt v)$ by the squarefree
+local value $|\lambda_f(p^m)|=p^{-m/2}$ and the count $H/p+1$.
+For the square case the subrange meets both the printed hypotheses
+and the restrictions used in the proof. See \cite[Remark 1.3]{hm}
+on the cutoff $2\sqrt v$ in place of $\sqrt v$.
+Cardi uses smooth level and weight averages,
+$X^{\epsilon_0}\le K\le X^{3-\epsilon_0}$, $0<\epsilon_0<3/2$.
+Divide his trace by the total smooth dimension of order $X^2K^2$
+and by $\sqrt v$, retaining his test function in the numerator.
+There $p>N$ eventually. The last row uses $H=X^{1-\beta}$ and
+$\sqrt X M_m=A_m/(D/(HX))$. The error in \eqref{shortdim} times
+the bounded integrated profile is absorbed by the tabulated error.
+
+In weight two the constants $A,B,D_0$ of Hua--Mok are
+$C(0),C(1),\kappa$, and
+$c_\ell(0)/c_\ell(1)=1+\ell^2/(\ell^4-2\ell^2-\ell+1)$.
+Thus the full-product profile agrees after rescaling. Our estimate
+retains the deleted $p$ factor and integrates over the actual window.
+The gain is pointwise decay relative to the first moment throughout
+the stated growing range, for every fixed even weight.
+
+\section{A finite expansion in prime windows}
+Now $p\asymp X$. A star means squarefree levels as above and good
+odd primes. Use either of the following weights:
+\[
+ \alpha_{Np}=W(N/X)\frac{U(p/X)}{\sum_p U(p/X)}
+ \quad\text{or}\quad
+ W(N/X)\frac{\log(Nv_J)}{N|J|}\ind_{p/N\in J}.
+\]
+Here $U$ is smooth, nonnegative and compactly supported in
+$(0,\infty)$ with positive integral, or the indicator of a fixed
+compact subinterval of positive length there. The normalizing sum
+runs over all primes independently of $N$. The interval $J\Subset(0,\infty)$ has positive length
+and midpoint $v_J$. A fixed smooth factor in $(N/X,p/X)$ is
+allowed. Put
+\[
+ \nu=D^{-1}\sum_{N,p}^*\alpha_{Np}\sqrt p
+ \sum_f\delta_{w_f\lambda_f(p)/2},\qquad
+ w_{m,p}=\frac{p^{m+1}}{(p-1)p^jD}\asymp X^{j-1}.
+\]
+Then $B_m=\nu(U_m)$ for odd $m$ satisfies
+\begin{equation}\label{window}
+ B_m=\sum_{N,p}^*\alpha_{Np}
+ \left[w_{m,p}(G/n-\iota)+\frac{\iota-Z}{(p-1)p^jD}\right].
+\end{equation}
+The correction totals $O(X^{-j-1+\eps})$.
+For the original ratio weight without an extra factor,
+\begin{equation}\label{first}
+ B_1\longrightarrow b_*=\frac{12}{(k-1)\kappa |J|}
+ \int_J\sqrt y\,G_k(y)\,dy .
+\end{equation}
+Indeed the interval argument for \eqref{profile} applies also to
+$m=1$, $p\asymp X$. Apply it to the unnormalized numerator at
+fixed $p$ with the additional level restriction $p/N\in J$ and
+bounded scaled weight $X\log(Nv_J)/(N\log X)$. Interval errors
+remain uniform even for empty intersections. Sum by the prime
+number theorem and substitute $p=Ny$ in the integral. The factor
+$\int uW(u)\,du$ cancels only after summation. Extra smooth factors
+stay inside this integral. Nonvanishing requires a separate check.
+
+\subsection{The arithmetic coefficients}
+Write $\rho_q(r)$ for the number of roots of $x^2-rNx+nN$ modulo
+$q$, and $m_q=\varphi(q)/q$. For $(q,Np)=1$ define
+\[
+ A(r)=\frac{Q_k(r/R)\sqrt{(-\Delta)_+}}{2\pi n},\qquad
+ T_{N,q}=\sum_{r\in\Z}A(r)\rho_q(r)-\iota m_q .
+\]
+The dependence on $p,k,m$ is suppressed. Let $\lambda$ without
+subscript denote the Liouville function. Put
+\begin{align*}
+ C_{Np}(U)&=\sum_{(a,Np)=1}\lambda(a)H_0(a/U)/a,\quad
+ a_s=\sum_{uv^2=s}\mu(u)/u,\\
+ E_{Np}&=\sum_{(s,Np)=1}a_sH_0(s/Y)/s-1,\\
+ \BB_m(I')&=\sum_{q\in I'}\frac1q\sum_{(N,p)^*:\,(Np,q)=1}
+ \alpha_{Np} w_{m,p} C_{Np}(Y/q)T_{N,q}.
+\end{align*}
+Write $\BB_m^+(I')$ for the same expression with absolute values
+around the inner double sum. For each fixed $j\ge1$ take
+$Y=Y_m=X^{2j+j/(j+1)+\delta}$, $0<\delta<1$.
+
+\begin{theorem}\label{th:c}
+One has the finite expansion
+\begin{align}
+ G/n-\iota&=\sum_{\substack{q\le2Y\\(q,Np)=1}}
+ C_{Np}(Y/q)T_{N,q}/q+\iota E_{Np}+\mathcal T_k,\label{finite}\\
+ \sum^*|\alpha_{Np}|w_{m,p}(|\mathcal T_k|+|E_{Np}|)
+ &\ll_\eps X^{-\delta/2+\eps}.\label{average}
+\end{align}
+For every $A_0>0$,
+$\BB_m^+([1,Q_m])\ll_{A_0}(\log X)^{-A_0}$, where
+\[
+ Q_3=X^{1+\gamma}\quad(0<\gamma\le1/13),\qquad
+ Q_m=X^{j/2}\exp(c_m\sqrt{\log X})\quad(j\ge2)
+\]
+for sufficiently small fixed $c_m>0$. In particular
+$\BB_3^+([1,X^{1+1/13}])\ll_{A_0}(\log X)^{-A_0}$.
+The logarithmic estimate allows a multiplier $v_p$ with $|v_p|\le1$
+depending on $p,X$ alone, applied only to the numerator of either
+window. Both the prime normalization and $D$ stay unchanged. Independently, on the
+original prime windows, for $0<\gamma<a<1/528$,
+\begin{equation}\label{power}
+ \BB_3^+([X,X^{1+\gamma}])\ll_\eps X^{\gamma-a+\eps}
+\end{equation}
+also with $C_{Np}$ replaced by one. Consequently with the actual
+coefficients,
+\begin{equation}\label{remain}
+ B_m=\BB_m((Q_m,2Y_m])+O_{A_0}((\log X)^{-A_0}).
+\end{equation}
+\end{theorem}
+
+\subsection{Proof of the expansion}
+For $K(a,b;q)=\sum_{x\bmod q}^*\ee((ax+b\bar x)/q)$, where
+the star here means units, one has
+\begin{equation}\label{bessel}
+ T_{N,q}=\sum_{b\ne0}q^{-1}K(b\bar N,bn;q)\Phi_k(bR/q),
+ \qquad \Phi_k(z)=J_{k-2}(2\pi z)+J_k(2\pi z).
+\end{equation}
+Indeed $\widehat A(\xi)=\Phi_k(R\xi)$ by $r=R\cos t$ and
+$2\sin t\sin((k-1)t)=\cos((k-2)t)-\cos(kt)$.
+The sign in $Q_k$ cancels the Fourier sign.
+The Bessel recurrence gives $\Phi_k(z)=(k-1)J_{k-1}(2\pi z)/(\pi z)$
+and $\Phi_k(0)=\iota$. Each root is a unit with
+$r=\bar N x+n\bar x\bmod q$. Apply Poisson in each class.
+The decay $O_k((1+|z|)^{-3/2})$ gives absolute convergence.
+
+For each $r$ in the support write $\Delta=D_0 f^2$.
+Convolving $\rho_q(r)$ with $\lambda$ divides the local generating
+series by $1+z$. For a maximal order the split, inert and ramified
+root counts give $(1-\chi_{D_0}(\ell)z)^{-1}$ after division.
+Increasing conductor valuation by one sends the quotient $E$ to
+$1+\ell z^2 E$. Indeed after translating a quadratic generator
+to $\ell$ times the previous one there is one root modulo $\ell$,
+and roots at exponent $a\ge2$ descend two exponents with $\ell$
+lifts. This basis argument works also at two. Iteration gives
+coefficients $\sum_{e\mid f,\ e^2\mid s}e\chi_{\Delta/e^2}(s/e^2)$.
+The factors at $N$ are trivial by maximal ramification and the
+factor at $p$ is omitted. Thus the smooth product cutoff
+$H_0(aq/Y)$ inserts $H_0(e^2l/Y)$ into \eqref{extension}.
+The omitted part summed with $A(r)$ is $\mathcal T_k$.
+For $m_q$ the quotient is $(1-z/\ell)/(1-z^2)$, giving $a_s$
+and value one at $z=1/\ell$. Hence
+$|E_{Np}|\le\sum_{uv^2>Y}u^{-2}v^{-2}\ll Y^{-1/2}$.
+This proves \eqref{finite} without rearranging an infinite
+conditionally convergent modulus series.
+
+For \eqref{average} put $\HH=X^{2j+2}$, $K_0=j+1$. Each triple
+has weight $|\alpha_{Np}w_{m,p}A(r)|\ll X^{-2}\log X$.
+At fixed $\Delta$, $N\mid\Delta$ and
+$4p^m\equiv-\Delta/N\bmod N$ give multiplicity $X^{o(1)}$:
+there are at most $m$ unit roots per odd prime of $N$, one at
+two, and the prime interval has length $O(N)$. There are at most
+$O(X^{j+2})$ triples. For $f\asymp F$, $|D_0|\asymp D'$ one has
+$D'F^2\ll\HH$ and also $O(X^\eps\HH/F)$ triples.
+Use \eqref{dual} with $B=Y/e^2$, $t\mid\rad(pf/e)$.
+The dual length is $M=D'e^2t/Y$. For each dyadic choice the
+common prefix argument of Lemma~\ref{tail} and \eqref{prefix}
+bound the $2K_0$ moment for fixed $f$, up to $X^\eps$, by
+\[
+ \frac{(D'+M^{K_0})M^{K_0}}{(et\sqrt{D'})^{2K_0}}
+ =Y^{-K_0}\left(\frac{D'}{t^{K_0}}+(D'e^2/Y)^{K_0}\right).
+\]
+This majorizes the maximum over the class, since both the
+length and prefactor vary by bounded factors. For $M<1$ use
+rapid decay as before. H\"older now bounds the contribution by
+\[
+ X^{-2+\eps}\min(X^{j+2},\HH/F)^{1-1/(2K_0)}
+ Y^{-1/2}\big(\HH/F+F(\HH/Y)^{K_0}\big)^{1/(2K_0)} .
+\]
+The first part peaks at $F=1$, the second at $F=X^j$, and
+$X^j(\HH/Y)^{K_0}\le\HH$. Substitution proves \eqref{average}.
+
+\section{Short moduli and the sieved Poisson identity}
+Use $\DD(q)$ for a quantity bounded by
+$(\log(2X))^C\tau(q)^C$ with fixed $C$ allowed to increase.
+For polynomial ranges $\sum_{q\le X^C}\DD(q)/q\ll(\log X)^{O(1)}$
+by Euler products. We retain such factors wherever a logarithmic
+saving is needed.
+
+\subsection{Two initial estimates}
+The Weil bound $|K(b\bar N,bn;q)|\le\tau(q)\sqrt{q(b,q)}$
+and $\sum_{b\ge1}(b,q)^{1/2}b^{-3/2}\ll\tau(q)$ give
+\[
+ w_{m,p}|T_{N,q}|\ll\tau(q)^2 X^{-1-j/2}q .
+\]
+To use the actual coefficient write $\mathcal L(U)=
+\sum_a\lambda(a)H_0(a/U)/a$. On good pairs Euler multiplication gives
+\begin{equation}\label{split}
+ C_{Np}(Y/q)=\sum_{c\mid\rad N}\frac1c
+ [\mathcal L(Y/(qc))+p^{-1}\mathcal L(Y/(qpc))].
+\end{equation}
+The classical zero-free region and partial summation \cite{ik}
+give $\mathcal L(U)\ll\exp(-c'\sqrt{\log U})$ for $U\ge2$,
+using $\lambda(a)=\sum_{v^2\mid a}\mu(a/v^2)$ and the zero of
+$\zeta(2s)/\zeta(s)$ at one. For $j\ge2$ both arguments at
+$q\le Q_m$ exceed a fixed positive power of $X$ since
+$2j+j/(j+1)-j/2-2>0$. Summing the Weil bound costs
+$X^{-j/2}Q_m$ times logarithms, absorbed for small $c_m$.
+For $j=1$, $q\le X^{1+\gamma}$, the first argument is
+$\gg X^{1/2+\delta-\gamma}$ and the second term including $p^{-1}$
+is $O(X^{-1}\log X)$. Fix squarefree $c$ before extending levels,
+keeping $c\mid N$. The sum of $1/c$ costs a logarithm.
+
+For $b\ne0$ put $g=(b,q)$, $s=q/g$, $u=b/g$ and
+$\eta=\varphi(q)/(g\varphi(s))\le1$. Projection on units gives
+$K(b\bar N,bp^m;q)/q=\eta K(u\bar N,up^m;s)/s$.
+For $|v_p|\le1$ and separated weights,
+\begin{equation}\label{operator}
+ \frac{\log X}X\left|\sum_{(Np,q)=1}u_Nv_p
+ \frac{K(b\bar N,bp^m;q)}q\right|
+ \ll\sqrt{\log X}\,m^{\omega(s)/2}(1+X/s)\frac{\|u_N\|_2}{\sqrt X}.
+\end{equation}
+The reduced matrix is a product of two unitary Fourier matrices
+with inversion on units between them. Grouping level residues
+costs $\sqrt{1+X/s}$. On the prime side the additional cost is
+$m^{\omega(s)/2}$ from power fibers, by cyclicity at odd prime
+powers and bijectivity of odd powering at two. The initial prime
+norm is $O(\sqrt{X/\log X})$.
+
+With $z=|b|X^j/q$, separate the Bessel weight in the variable
+$(m\log(p/X)-\log(N/X))/2$ on a fixed smooth compact cutoff.
+Its Fourier $L^1$ cost is $O(\min(1,z^{-1}))$: for $z\ge1$ the
+function and derivative have second norms $O(z^{-3/2})$ and
+$O(z^{-1/2})$, so split Plancherel at $z$. Truncate at
+$|b|\le X^{10m}$ with negligible error by absolute decay.
+Using $\sum_{b\le X^{10m}}(b,q)/b\ll\tau(q)\log X$,
+\eqref{operator} costs $\DD(q)X^{1-j}\|u_N\|_2/\sqrt X$
+for $q\le X$, cancelling the outer $X^{j-1}$. For the cubic
+case $q\ge X$ the cost is $\DD(q)R_0\|u_N\|_2/\sqrt X$,
+$R_0=q/X$.
+
+For clarity, a BV weight on the sampled levels is a sum of
+interval weights of bounded total coefficient mass by successive
+differences. Smooth each affine window edge at width $c_0/X$
+in $x=N/X,y=p/X$, after moving coordinate edges to half lattice
+steps. A compact interval convolved with a smooth probability
+has Fourier bound $O(\min(1,|t|^{-1})(1+|t|/X)^{-2})$.
+Thus logarithmic cost suffices to reduce to
+\[
+ (\log X)/X\, V(x,y)\ee(\xi x+\beta y),\qquad
+ V\in C_c^\infty((0,\infty)^2),\quad \xi,\beta\in\R,
+\]
+with bounded derivatives of $V$. Smooth factors separate by Fourier
+inversion. Ratio edges change $O(1)$ levels per prime, as does
+extending across $p\mid N$. On such lines use only the nonzero
+series \eqref{bessel} with $(Np,q)=1$. At $p\mid N$ this series
+alone defines the extension. No trace, root count or arithmetic
+coefficient is extended to those pairs. For cubic $q\ge X$ the
+per-modulus cost is $\DD(q)\sqrt q/X$, by
+$\sum_{b\ge1}(b,q)^{1/2}(1+b/R_0)^{-3/2}\ll\tau(q)R_0$.
+For $q\le X$ the first Weil estimate suffices. Together with
+\eqref{split} this proves the short cubic assertion through $X$.
+
+\subsection{The level sieve survives projection}
+We now work with $m=3$, $q\ge X$. Expanding the square sieve at
+$d$ and fixing $c$ gives $N=Ll$, $L=\lcm(c,d^2)$, $(L,q)=1$.
+Define
+\[
+ P_g=\prod_{\ell\mid q,\ \ell\nmid s}\ell,\quad L'=La_0,\quad
+ k_s(t)=s^{-1}\sum_{x_1,x_2\bmod s}^*
+ \ee((x_1+x_2+t\overline{x_1x_2})/s).
+\]
+At modulus one use the single class and kernel one.
+Let $\mathcal S_b$ be the sum over $(l,q)=1$ of the $b$ summand
+in \eqref{bessel} times $V(Ll/X,y)\ee(\xi Ll/X)$, for $(p,q)=1$.
+Then
+\begin{equation}\label{sieved}
+\begin{aligned}
+ \mathcal S_b&=\eta\sum_{a_0\mid P_g}\mu(a_0)\frac X{L's}
+ \sum_{h\in\Z} k_s(hu^2\overline{L'}p^3)I_h(y),\\
+ I_h(y)&=\int V(x,y)\Phi_k(2bXy^{3/2}x^{-1/2}/q)
+ \ee((\xi-hX/(L's))x)\,dx .
+\end{aligned}
+\end{equation}
+Indeed on $(l,s)=1$ insert $\sum_{a_0\mid(P_g,l)}\mu(a_0)$
+and write $l=a_0 l'$. Only $(L',s)=1$ is needed. Poisson in
+$l'$ modulo $s$ gives the positive residue phase. With original
+unit variable $x_0$, set $x_1=u\overline{L'l'}x_0$ and
+$x_2=up^3\bar x_0$. Then $l'=u^2\overline{L'}p^3/(x_1x_2)$
+modulo $s$, proving \eqref{sieved}. The prime sieve remains
+modulo $q$. For $q=6,b=2,L=1,p=5$, the reduced kernel on the
+two units modulo three is $2/3,-1/3$. The actual mean including
+$\eta$ is $1/36$, whereas omission of the extra sieve gives $1/18$.
+
+
+\subsection{Real centers and complete correlations}
+Let $z=|b|/R_0$, $Z_b=\max(1,z)$,
+$h_c=\xi L's/X$, $H_b=L'sZ_b/X\ge L'|u|\ge d^2$.
+Write $J_h=Z_b^2 I_h$ and $\Lambda=\xi-hX/(L's)$, so
+$|\Lambda|/Z_b=|h-h_c|/H_b$.
+
+\begin{lemma}[Linear phase extraction]\label{demod}
+For any $A>0$ each $J_h$ is a sum of at most two functions
+$\ee(\omega y)a(y)$ with real frequencies independent of $y$.
+Their amplitudes have common compact support in the positive axis and
+\[
+ \|a\|_\infty+\|a'\|_\infty\ll_A(1+|h-h_c|/H_b)^{-A}
+\]
+uniformly in $Z_b$. Also $|\omega|\ll Z_b$. In particular
+\begin{equation}\label{stationary}
+ |\partial_y^i I_h|\ll_A Z_b^{i-2}
+ (1+|h-h_c|/H_b)^{-A}\qquad(i=0,1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Bounded $z$ uses direct integration and repeated integration by
+parts in $x$ against $\ee(\Lambda x)$, with $\omega=0$.
+For large $z$ use evenness of $\Phi_k$ and put $x=yt$.
+The recurrence after \eqref{bessel} and the two Hankel functions
+give exact branches
+\[
+ z^{1/2}\int b_\pm(t,y;z)\ee(zy\phi_\pm(t))\,dt,\qquad
+ \phi_\pm(t)=\pm2t^{-1/2}+(\Lambda/z)t .
+\]
+Indeed the Bessel argument is $4\pi zy/\sqrt t$. After extraction
+of $\exp(\pm i u)$ the Hankel functions at $u$ have derivatives
+of order $j$ bounded by $O_j(u^{-1/2-j})$. This follows by using
+the function and derivative expansions \cite[Sec.~10.17]{dlmf}
+to arbitrary fixed order and the Bessel equation for higher
+derivatives (expand beyond the number of differentiations).
+The recurrence supplies another inverse argument. Including the
+Jacobian $y$ and $V(yt,y)$ therefore gives bounded mixed derivatives
+of every fixed order on a fixed positive compact rectangle.
+
+Write $\phi$ for either phase. If $|\Lambda|/z$ is sufficiently
+large, $|z\phi'|\gg|\Lambda|$. Otherwise $|\phi''|\asymp1$ on a
+fixed enlarged $t$ interval, so in the absence of a critical point
+there, $|\phi'|\gg1$ on the support. In either case repeated
+integration by parts gains $(z+|\Lambda|)^{-1}$ per step, absorbing
+the prefactor and the cost $O(z+|\Lambda|)$ of one $y$ derivative.
+Use $\omega=0$.
+
+In the remaining case the unique critical point $t_0$ is independent
+of $y$. Extract $\omega=z\phi(t_0)$. The quotient
+\[
+ R(t)=\frac{\phi(t)-\phi(t_0)}{\phi'(t)}
+ =(t-t_0)\frac{a^2(a+2b)}{(a+b)(a^2+ab+b^2)},
+ \qquad a=\sqrt t,\quad b=\sqrt{t_0},
+\]
+extends smoothly across $t_0$ with $R(t_0)=0$, $R'(t_0)=1/2$
+and uniformly bounded derivatives. Differentiating
+the remaining integral in $y$ and integrating the phase derivative
+once in $t$ changes its amplitude exactly to
+\[
+ \partial_y b_\pm-y^{-1}\partial_t(Rb_\pm).
+\]
+Indeed $\partial_t\ee(zy(\phi-\phi(t_0)))$ supplies $2\pi izy\phi'$,
+and the boundary term vanishes. Both amplitudes have bounded size
+and variation. The second derivative test saves $z^{-1/2}$ on
+each integral, cancelling the prefactor. Here $|\Lambda|/z\ll1$,
+which completes the proof.
+\end{proof}
+
+In \eqref{sieved} the outside factor for $J_h$ is $1/(Z_bH_b)$.
+For polynomial frequency ranges
+$\sum_{b:\,(b,q)=g} Z_b^{-1}\ll R_0\log X/g$.
+
+Put $w=w(q)=\prod_{\ell^\nu\parallel q,\ \nu\ge2}\ell^\nu$,
+$s_0=\prod_{\ell\parallel q,\ \ell>3,\ \ell\nmid g}\ell$.
+Then $q/s_0\le6wg$. Define
+\[
+ F_{u,h}(t)=\ind_{(t,q)=1}k_s(hu^2\overline{L'}t^3).
+\]
+Chinese remaindering multiplies each local parameter by the cube
+of the inverse complementary modulus. For prime powers of exponent
+$\nu\ge2$, sum first in one variable using Weil with unit linear
+coefficient and then trivially in the other. The bound is
+$(\nu+1)\ell^{\nu/2}$. At primes $k_\ell(0)=1/\ell$ and
+$|k_\ell(t)|\le3$ for units by Kloosterman theory \cite{katz}.
+
+For $\ell>3$ and unit $A$ put $F_A(t)=\ind_{\ell\nmid t}k_\ell(At^3)$.
+The complete correlations of $F_A$ with $F_{A'}$ for $A\ne A'$
+and of $F_A$ with its nonzero translate are $O(\sqrt\ell)$,
+with conjugation on the second factor and any linear additive twist.
+Here are the geometric details. The rank three Kloosterman sheaf
+has connected group $\mathrm{SL}_3$. For parameters distinct up
+to sign the joint connected group is $\mathrm{SL}_3^2$
+\cite[Example 2.3 and Lemma 2.4]{products}. Pullback by cubing
+on the multiplicative group restricts to finite index, preserving
+the connected group. Linear Artin--Schreier twists become trivial
+at further finite index. At $A'=-A$ duality and conjugation give
+the tensor square of the standard representation, with no trivial
+quotient. For a nonzero translation one sheaf has nontrivial
+unipotent inertia at zero, still a single block after cubing
+\cite[Sec.~0.1, p.~243, item~(2)]{hny}, while the other is lisse there. Thus the
+irreducible restrictions to the common open set cannot become
+isomorphic by a linear twist. The rank is three, with tame inertia at zero and Swan conductor
+one at infinity before pullback. Cubing multiplies this Swan
+conductor by three. Translation preserves it and a linear twist
+adds at most three. The tensor product therefore has bounded
+conductor, with at most two finite singularities. The trace formula and Deligne's weight
+bound \cite{weil} give the asserted cancellation. Omission of
+singular points costs $O(1)$.
+
+Fix $q,c,d,g,a_0$ before correlating. For $D'=hu^2-h'u'^2$
+every complete additive twist modulo $q$ of the product
+$F_{u,h}\overline{F_{u',h'}}$ costs at most
+\[
+ \DD(q)wq\sqrt{(D',s_0)/s_0}.
+\]
+Use the trivial bound at matching parameters and the zero value
+above if exactly one parameter vanishes. At $s_0=1$ the entire
+estimate is trivial. This completion retains all bad periods.
+By Lemma~\ref{demod} each branch of $J_h\overline{J_{h'}}$
+is a linear modulation of a compactly supported $C^1$ weight $a$.
+Ignoring the two shell decay factors in \eqref{stationary},
+\[
+ \|\widehat a\|_1\ll\|(1+|\xi|)\widehat a(\xi)\|_2
+ \ll\|a\|_2+\|a'\|_2\ll1 .
+\]
+Modulation translates this Fourier transform, even for distinct
+critical values. Interval
+completion with any real twist costs $O((1+X/q)\log(2q))$
+by summing geometric progressions. Dividing the resulting sum
+by $X$ and also taking the pointwise bound gives
+\begin{equation}\label{corr}
+ \DD(q)w\min\{1,R_0\sqrt{(D',s_0)/s_0}\}.
+\end{equation}
+
+\begin{lemma}\label{single}
+For fixed $u$ the following bound has only divisor and logarithmic
+losses:
+\[
+ \frac1{XH_b^2}\sum_{t\asymp X}
+ \left|\sum_h F_{u,h}(t)J_h(t/X)\right|^2
+ \ll\DD(q)w\left(H_b^{-1}+\frac{q+X}{X\sqrt{s_0}}\right).
+\]
+\end{lemma}
+\begin{proof}
+Take the second norm separately on dyadic shells about $h_c$
+before summing norms. On an interval of length $O(2^i H_b)$
+separate the diagonal. Else $(D',s_0)=(h-h',s_0)$ and
+$\sum_{1\le n\le U}(n,s_0)^{1/2}\le U\tau(s_0)$ by divisor
+grouping. Apply \eqref{corr}. The factors $2^{O(i)}$ are absorbed
+by \eqref{stationary}. No truncation by a small power of $X$
+is used.
+\end{proof}
+
+\section{The cubic band with convolution coefficients}
+We prove the logarithmic assertion of Theorem~\ref{th:c}.
+All costs below concern a dyadic block $q\asymp Q$ with the
+outer $1/q$ retained. Per-modulus costs refer to the inner sum.
+The positive average
+\begin{equation}\label{wavg}
+ \sum_{q\le X^{1+\gamma}}\DD(q)\sqrt{w(q)}/q\ll(\log X)^{O(1)}
+\end{equation}
+follows by Euler products since the terms from powers at least
+two start at $\ell^{-1}$. This permits all divisors $a_0\mid P_g$
+by triangle inequality. We first separate \eqref{split} and
+reserve its arbitrary logarithmic saving. Only bounded prime
+weights will be used.
+
+\subsection{Sieve tail and exceptional lines}
+If $w>R_0^2$, \eqref{operator} already costs $\DD(q)\sqrt w$.
+Otherwise put $D_q=R_0^2/w$. Discard
+$d>D_q$ at the same cost by \eqref{operator}, since the squared
+level norm of this tail is at most
+\[
+ 2X\sum_{d,e>D_q}\lcm(d,e)^{-2}
+ \ll X\sum_{h\ge1}h^{-2}\min(1,h/D_q)^2\ll X/D_q
+\]
+on grouping by the gcd. The restriction $c\mid N$ only lowers
+this majorant. Extending and subtracting the exceptional lines
+for this estimate costs $O(X^{-1/2+\gamma/2+\eps})$ by the line
+bound and $\tau(N)\ll X^\eps$. For the retained $d$ work directly with the nonzero
+Bessel series in the polynomial band already specified. The same
+line estimate even charged once per $d\le R_0^2\le X^{2\gamma}$
+costs $O(X^{-1/2+5\gamma/2+\eps})$. We need no smoothing in $r$
+on this route.
+
+\subsection{Correlating both frequencies}
+Fix also a dyadic $Z\le Z_b<2Z$, and write $B_0=R_0Z/g$,
+$H=L'B_0$. A nonempty block has $H\ge B_0\ge1/2$,
+$0<|u|\le2B_0$, $H_b\asymp H$. The center $h_c$ is common.
+By \eqref{sieved} and Cauchy on the primes, enlarged to integers,
+the block costs, up to $\DD(q)$,
+\[
+ \frac{B_0}Z\left(\frac1{XB_0^2H^2}\sum_{t\asymp X}
+ \left|\sum_{u,h} a_{u,h} F_{u,h}(t)J_h(t/X)\right|^2\right)^{1/2}
+\]
+with bounded coefficients absorbing scale ratios. The common prime phase cancels. The notation $J_h$
+retains its dependence on $b=gu$. Take norms shell by shell as
+in Lemma~\ref{single}, writing the argument for length $O(H)$.
+For $Z\le R_0$ group pairs by the actual $t_0=(D',s_0)$ before
+relaxing to $t_0\mid D'$.
+
+If $t_0\le C_0 HB_0^2$, fixing $u,u',h$ leaves one class for
+$h'$ since $u'$ is a unit. The proportion is $O(1/t_0+1/H)$,
+which after multiplication by $\sqrt{t_0}$ is $O(1+B_0/\sqrt H)$.
+Otherwise for fixed signed $u,u'$ the values of $D'$ lie in an
+interval shorter than $t_0$ for sufficiently large $C_0$, regardless
+of the center. At most one line remains. The largest coordinate
+of its primitive direction is $j_0^2$ with
+$j_0=\max(|u|,|u'|)/(u,u')$. It contributes $O(1+H/j_0^2)$
+points. There are $O(j_0)\lfloor2B_0/j_0\rfloor$ pairs at this
+index, so altogether $O(B_0^2+HB_0)=O(HB_0)$ points. This
+includes exact equality, opposite signs and both zero frequencies
+in $h$. Use the trivial end of \eqref{corr} here.
+Summing over divisors and restoring the prefactor gives
+\[
+ \ll\DD(q)\sqrt w\frac{R_0}g
+ \left[\frac1{\sqrt{B_0H}}+
+ \left(\frac{R_0}{\sqrt{s_0}}\right)^{1/2}
+ (1+B_0/\sqrt H)^{1/2}\right].
+\]
+Larger shells replace $H$ in the count by $2^iH$ and cost only
+$2^{O(i)}$ before decay. For $Z>R_0$ apply Lemma~\ref{single}
+per $u$, replacing the first term by $H^{-1/2}$ and dropping
+the final factor. Thus the two diagonal costs divided by
+$\DD(q)\sqrt w$ are $1/(Z\sqrt{L'})$ and
+$\sqrt{R_0/(gZL')}$ respectively, both at most $1/d$.
+
+Since $s_0\ge q/(6wg)$ the common off-diagonal factor is at most
+$\DD(q)X^{-1/4}R_0^{5/4}w^{3/4}g^{-3/4}$. Only for $Z\le R_0$
+is there an extra factor, bounded by
+\[
+ (1+B_0/\sqrt H)^{1/2}\le1+(R_0Z/g)^{1/4}d^{-1/2}
+ \le1+R_0^{1/2}d^{-1/2}.
+\]
+Sum $g,a_0,Z$ at cost $\DD(q)$ and retain $d^{-1/2}$ until
+summing over $d\le D_q$. The result is at most
+\begin{align*}
+ &\ll\DD(q)X^{-1/4}R_0^{5/4}w^{3/4}(D_q+R_0^{1/2}D_q^{1/2})\\
+ &\ll\DD(q)X^{-1/4}(R_0^{13/4}w^{-1/4}+R_0^{11/4}w^{1/4})
+ \ll\DD(q)X^{-1/4}R_0^{13/4},
+\end{align*}
+since $1\le w\le R_0^2$. Even at $R_0=X^{1/13}$ this costs only
+$\DD(q)$. The diagonal sums are harmonic in $d$, and \eqref{wavg}
+covers these and the sieve tail. After summing $1/c$, the first
+argument in \eqref{split} is still $\gg X^{11/26+\delta}$ and the
+second term carries $p^{-1}$. The reserved saving absorbs every
+logarithm. This proves the endpoint for the actual coefficients.
+The argument gives neither this conclusion for coefficient one
+nor a power saving for the entire sum.
+
+\section{An independent power saving over primes}
+We prove \eqref{power}. Here powers $X^{O(\eps)}$ are harmless
+after reducing $\eps$. Expand the original coefficient at fixed
+$A_0\le2Y/Q$, retaining $(p,A_0)=1$ and expanding $(N,A_0)=1$
+by divisors $c\mid A_0$. The residual cutoff depends only on $q$
+and $\sum 1/A_0$ costs a logarithm. For coefficient one take
+$A_0=1$ directly. Here we keep the original $J_h$ weights
+and their derivative loss in \eqref{stationary}. We need no phase
+extraction. Indeed in $x$ the two Hankel phases have second derivative
+of magnitude $\asymp z$ for large $z$, even with the linear twist.
+The amplitudes and their first $x$ derivatives are $O(z^{-3/2})$,
+or $O(z^{-1/2})$ after differentiating the integrand in $y$ and
+leaving the phase in place. The second derivative test gives
+\eqref{stationary} on bounded shells, and integration by parts
+gives the distant shells as before. By splitting Plancherel at
+$Z_b$, the product of two such $J$ weights for the same $b$ has
+Fourier integral norm $O(\sqrt{Z_b})$ apart from shell decay.
+Thus the proof of Lemma~\ref{single} works independently with
+its second term enlarged by $\sqrt{Z_b}$.
+
+On the original good levels convolve $A$ in $r$ with an even
+smooth probability supported on $[-D_*,D_*]$, $D_*=X^{1/4}$,
+obtained by dilation of a fixed bump. The zero mode is unchanged.
+Within $2D_*$ of an endpoint the change is $O(D_*^{1/2}X^{-3/2})$.
+At distance $t>2D_*$ it is $O(D_*^2 X^{-3/2}t^{-3/2})$
+by Taylor's formula and the vanishing first moment.
+Here $p\nmid N$ implies $\Delta\ne0$ for all $r$. Completing the
+square (lifting to $4q$ at two) gives
+$\rho_q(r)\ll q^\eps\sum_{e^2\mid(q,\Delta)}e$ by extracting
+the common square at each prime power. Thus
+\[
+ \sum_{q\asymp Q}\rho_q(r)/q\ll X^\eps\sum_{e^2\mid\Delta}1/e
+ \ll X^{2\eps}
+\]
+in the support, since multiples of $e^2$ contribute $O(e^{-2})$.
+Summing the endpoint and interior errors over integers $r$ costs
+$O((D_*/X)^{3/2})$ before divisor losses. The window mass is
+$O(X)$, giving $O(X^{-1/8+\eps})$ in total. Fourier decay of the
+bump allows truncation at $z\le X^{19/25}$ since
+$D_* X^{19/25}/X=X^{1/100}$. Its remaining multiplier is bounded
+and independent of $N,p$. Only now extend the nonzero series
+across the excluded lines. Earlier extension would admit
+$N=p,r=2p$ with $\Delta=0$.
+
+\subsection{Reduction to small frequencies}
+Squarefull numbers up to $T$ number $O(\sqrt T)$ by writing them
+as $u^2v^3$. Thus the proportion with $w>X^{2a}$ is
+$O(X^{-a})$ by summing reciprocals of squarefull divisors.
+Discard these by \eqref{operator}, then discard $d>X^{2a}$ by
+the squared sieve norm above. Both cost $O(X^{\gamma-a+\eps})$.
+For each prime there are $O(1)$ exceptional levels per window
+edge or divisibility condition. Charge the line estimate once for
+the full sum and once for the large-$d$ tail (with divisor loss),
+then at most $X^{2a}$ times for the retained indices. This costs
+$O(X^{-1/2+\gamma/2+2a+\eps})$. By \eqref{stationary} and the sum
+of $Z_b^{-1}$, each $g>X^{3a}$ contributes a factor
+$R_0/g\le X^{\gamma-3a}$. Summing over $g\mid q$ and
+$d\le X^{2a}$ costs $O(X^{\gamma-a+\eps})$ by \eqref{wavg}. Now
+$s_0\gg X^{1-5a}$.
+
+For $Z_b>X^{2a}$ use this weaker single-frequency bound after
+prime Cauchy. The second term after square root and removal of
+$\sqrt w$ is
+$\ll X^{19/100-1/4+\gamma/2+5a/4+\eps}$, enough even with
+$X^{\gamma+2a}$. For the first use
+$H_b^{-1/2}\le\sqrt g/(d\sqrt{Z_b})$, sum $Z_b^{-1}$ for
+each $g$, and pay only a harmonic sum over $d$.
+For $Z_b\le X^{2a}$ discard $(h,s_0)>X^{3a}$ by the local
+values $1/\ell$, saving $X^{-3a}$ including at zero.
+For the rest write $Q_q=s_0/(h,s_0)$, $u_q=q/Q_q\le6X^{8a}$.
+Then $F_{u,h}(t)=\sqrt w f_q(t)$ with
+\[
+ f_q(t)=B_q(t)\prod_{\ell\mid Q_q} F_{A_\ell}(t),
+ \qquad (u_q,Q_q)=1.
+\]
+Here $B_q$ has period $u_q$ and size $O(X^\eps)$, and all
+$A_\ell$ are units. Maximizing the remaining normalized sums
+separately at each modulus (including $a_0$ and the shell, with
+decay factored out), it suffices to show
+\begin{equation}\label{target}
+ \frac1Q\sum_{q\asymp Q}\sqrt w
+ \left|\frac1X\sum_{p:\,(p,A_0)=1}\ee(\beta p/X)
+ f_q(p)J_q(p/X)\right|\ll X^{-3a+O(\eps)}.
+\end{equation}
+Indeed the frequency mass costs $X^{\gamma+\eps}$ and there are
+at most $X^{2a}$ sieve indices. Each $J_q$ has fixed compact
+support in the positive axis, size $O(1)$ and derivative
+$O(X^{2a})$. Removing primes dividing $A_0$ costs $O(\log X)$
+terms per modulus.
+
+\subsection{One large prime factor}
+If $\ell\mid q$ exceeds $X^{1-12a}$ it divides $Q_q$. Write
+$f_q=F_{A_\ell}B$ with remaining period $r_0=q/\ell\le X^{\gamma+12a}$.
+Before expanding $B$, convolve $J_q$ at scale $X^{-12a}$, costing
+$O(X^{-10a+\eps})$. The finite Fourier coefficients of $B$ have
+absolute sum $\ll X^\eps\sqrt{r_0}$ by Parseval.
+For each resulting real frequency including $\beta/X$ put the
+nearest multiple of $1/\ell$ into the finite field twist.
+The residual frequency in $p/X$ is $O(X/\ell)$. The smoothed
+weight times this phase has derivatives of order $j$ bounded
+by $O_j(X^{12aj})$. Partition into finitely many rescaled
+$[1/2,2]$ windows. The cubic pullback with linear twist is
+geometrically irreducible of rank three and bounded conductor by
+the preceding monodromy argument. Hence the rank one exceptions
+of Fouvry--Kowalski--Michel \cite[Theorem 1.5, (1.2)]{primes}
+are excluded. Middle extension may change the term $p=\ell$ only.
+Their prime estimate bounds each normalized inner sum by
+\[
+ \ll X^{-10a+\eps}+X^{12a+\eps}\sqrt{r_0}
+ (1+\ell/X)^{1/6}\ell^{-1/24+\eps}
+ \ll X^{-10a+\eps}+X^{19a-1/24+O(\eps)} .
+\]
+For $\ell\le X$ the modulus loss is at most $12a/24$, otherwise
+at most $\gamma/8$ in the exponent. Now $22a<1/24$ and
+\eqref{wavg} suffice. Arbitrary prime multipliers would prevent
+this application.
+
+\subsection{Pairs of remaining moduli}
+Choose phases removing the absolute values in \eqref{target}.
+Cauchy on primes and enlargement to integers cancel the common
+phase. We need the average over pairs, with weights
+$\sqrt{w(q_1)w(q_2)}$, of the absolute values of
+\[
+ X^{-1}\sum_t f_{q_1}(t)\overline{f_{q_2}(t)}
+ J_{q_1}(t/X)\overline{J_{q_2}(t/X)}
+\]
+to be $\ll X^{-6a+O(\eps)}$. Pairs with gcd above $X^{8a}$
+have proportion $O(X^{-8a})$ by divisor counting and weight at
+most $X^{2a}$. Otherwise put $M=\lcm(q_1,q_2)$ and let $U$ be
+the full part of $M$ supported on $u_{q_1}u_{q_2}(q_1,q_2)$.
+It is at most this product, hence $\ll X^{24a}$, since every
+higher prime power is already in a bad part. All remaining factors
+are single good primes occurring on just one side.
+
+If a good prime exceeds $X^{52a}$ take it as $P$ and retain
+$U'=U$. Otherwise multiply $U$ by good primes until first
+reaching $X^{28a}$, giving $P\le X^{80a}$ and $U'=1$.
+This is possible since $M\gg X^{2-8a}$. Write $M=PU'R'$ with
+pairwise coprime factors. Then
+\[
+ P\le X^{1-12a},\quad P/U'\gg X^{28a},\quad R'\gg X^{1-20a},
+ \quad U'\sqrt{R'}/X=\sqrt{MU'/P}/X\ll X^{\gamma-14a}.
+\]
+Translate the whole summand by $bP$, $1\le b\le H'=\lfloor
+X^{12a}\rfloor$, and average. The union of supports has length
+$O(X)$. Pull out the periodic $P$ part and apply Cauchy in $t$.
+The diagonal costs $O(X^\eps/H')$. For a nonzero shift difference
+$b_0P$ the good correlation estimate and the trivial bound at
+$U'$ give complete twisted sums $\ll X^\eps U'\sqrt{R'(b_0,R')}$.
+The product of four shifted smooth weights has Fourier absolute
+integral $O(X^a)$ by the derivative bound. Completion modulo
+$U'R'$ therefore bounds the square of the normalized sum by
+\[
+ \ll X^{O(\eps)}\left[\frac1{H'}+
+ X^a\left(\frac{U'\sqrt{R'}}X+\frac1{\sqrt{R'}}\right)
+ \frac1{H'}\sum_{1\le b_0<H'}(b_0,R')^{1/2}\right].
+\]
+The last average is at most $\tau(R')$. The three exponents
+$-12a,\gamma-13a,-1/2+11a$ are at most $-12a$.
+Take the square root and apply \eqref{wavg} twice, then take the
+prime Cauchy square root. This proves \eqref{target} and finishes
+Theorem~\ref{th:c}.
+
+
+\section{Remaining moduli and frequency tails}
+By \eqref{remain}, $B_3=o(1)$ is equivalent to cancellation to
+$o(1)$ in the signed sum over $X^{1+1/13}<q\le2X^{5/2+\delta}$.
+Even if $|B_1|$ stays bounded below and every fixed higher odd
+moment vanishes in the limit, uniform convergence still requires
+control of the frequency tail.
+
+\begin{remark}[Conditional comparison with elliptic curves]
+Pair the newform measures with the root-number-reflected elliptic-curve
+measures of Jeong, Oh and Yang \cite[Definition 1.1 and Conjecture 2]{joy},
+using their conductor-dependent prime weights. Assume both first moments
+are nonzero. Write $r$ and $r^{\rm ec}$ for the corresponding arrays
+from Section~2, with entries at $-1$ and $1$ set to zero. Put
+\[
+ \mathcal F(z)=\sup_{\substack{L\in\Z_{\ge1}\\0\le x\le\pi}}
+ \left|\sum_{\substack{1\le i\le L\\i\ {\rm odd}}}
+ \left(1-\frac{i}{L+1}\right)\frac{z_i-z_{i-2}}i\sin(ix)\right|.
+\]
+Both normalized asymmetries converge uniformly to the universal
+shape $\Psi$ if and only if
+$\mathcal F(r)=o(1)$ and $\mathcal F(r^{\rm ec}-r)=o(1)$.
+Indeed, by the sine coefficients in the proof of \eqref{weighted},
+the sums for $r$ multiplied by $-2/\pi$ are the Fej\'er means of
+the odd periodic extension of $E(\cos x)$. Positivity and convergence
+to midpoint values give $2\mathcal F(r)/\pi=\|E\|_\infty$:
+endpoint half jumps are bounded by the interior limits.
+The same identity holds for curves, so the equivalence follows
+by the triangle inequality in both directions. The comparison
+of the two arrays requires an independent arithmetic estimate.
+\end{remark}
+
+\section{Finite checks}\label{checks}
+In the three spaces below the normalized generator is the eta product
+$\eta(z)^k\eta(Nz)^k$. Taking the logarithmic derivative of this
+product gives an independent check on \eqref{trace} and \eqref{center}.
+The entries are the unnormalized coefficients
+$a_n=n^{k/2-1}\sqrt n\,S_m$ for these three generators.
+\[
+\begin{array}{ccr|rrr}
+ k&N&p&a_p&a_{p^3}&a_{p^5}\\ \hline
+ 2&11&3&-1&5&-16\\
+ 4&5&3&2&-100&3542\\
+ 6&3&5&6&-37284&173089026
+\end{array}
+\]
+For weight two at $p=13$ the nonzero squarefree newspaces in
+$[11,22]$ occur at $11,14,15,17,19,21$. Modular symbols give
+$w_f a_f(p)=4,-4,-2,-2,-4,-2$, respectively. With equal weights
+$r_3=-86/65$.
+
+Integrating the step function between successive jumps gives
+$\|E\|_2=0.4032108163$ and $VW_1=0.6941086557$ to ten decimal
+places. The weighted squared norm is $0.1771921973$.
+These finite calculations test normalizations and identities.
+They provide no asymptotic estimate.
+
+\section*{Data and Code Availability}
+The accompanying v1.1.1 repository contains a standalone Python
+verification program that generates all samples using only the
+standard library. It checks the sieved Poisson identity
+\eqref{sieved} at 13,066 frequencies in cyclotomic rings.
+Of 384 parameter groups, 166 detect the missing sieve in the
+uncorrected formula. Other tests cover local root counts, the
+trace and modular-symbol examples, exponent balances, square sieve
+counts and extremal integrals. The derivative test uses a leading Hankel amplitude
+and numerical quadrature. No external dataset is needed.
+Finite tests do not certify the analytic estimates or limiting arguments.
+
+\begin{thebibliography}{99}
+\bibitem{cardi} J. Cardi, \emph{Joint level-weight murmurations:
+prime averaging and the cubic pointwise range},
+\href{https://arxiv.org/abs/2607.08982}{arXiv:2607.08982v2} (2026).
+\bibitem{del} P. Deligne, \emph{La conjecture de Weil. I},
+Publ. Math. IHES \textbf{43} (1974), 273--307.
+\bibitem{weil} P. Deligne, \emph{La conjecture de Weil. II},
+Publ. Math. IHES \textbf{52} (1980), 137--252.
+\bibitem{primes} E. Fouvry, E. Kowalski and P. Michel,
+\emph{Algebraic trace functions over the primes},
+Duke Math. J. \textbf{163} (2014), 1683--1736.
+\bibitem{products} E. Fouvry, E. Kowalski and P. Michel,
+\emph{A study in sums of products}, Philos. Trans. Roy. Soc. A
+\textbf{373} (2015), 20140309.
+\bibitem{hb} D. R. Heath-Brown, \emph{A mean value estimate for
+real character sums}, Acta Arith. \textbf{72} (1995), 235--275.
+\bibitem{hny} J. Heinloth, B. C. Ng\^o and Z. Yun,
+\emph{Kloosterman sheaves for reductive groups},
+Ann. of Math. \textbf{177} (2013), 241--310.
+\bibitem{hm} S. Hua and C. P. Mok,
+\emph{Universal murmuration and Hecke augmentation},
+\href{https://arxiv.org/abs/2609.00777}{arXiv:2609.00777} (2026).
+\bibitem{ik} H. Iwaniec and E. Kowalski,
+\emph{Analytic Number Theory}, Colloq. Publ. 53, AMS, 2004.
+\bibitem{joy} K. Jeong, G. Oh and M. Yang,
+\emph{Lower-order bias in the vertical Sato--Tate distribution and
+murmurations}, \href{https://arxiv.org/abs/2612.40794}{arXiv:2612.40794}.
+\bibitem{katz} N. M. Katz, \emph{Gauss Sums, Kloosterman Sums,
+and Monodromy Groups}, Annals of Mathematics Studies 116,
+Princeton University Press, 1988.
+\bibitem{km} D. Kundu and K. M\"uller, \emph{Murmurations of modular
+forms and $p$-power coefficients},
+\href{https://arxiv.org/abs/2507.00738}{arXiv:2507.00738} (2025).
+\bibitem{martin} G. Martin, \emph{Dimensions of the spaces of cusp
+forms and newforms on $\Gamma_0(N)$ and $\Gamma_1(N)$},
+J. Number Theory \textbf{112} (2005), 298--331.
+\bibitem{dlmf} F. W. J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\url{https://dlmf.nist.gov/10.17}.
+\bibitem{sz} N.-P. Skoruppa and D. Zagier,
+\emph{Jacobi forms and a certain space of modular forms},
+Invent. Math. \textbf{94} (1988), 113--146.
+\bibitem{zub} N. Zubrilina, \emph{Murmurations},
+Invent. Math. \textbf{241}(3) (2025), 627--680,
+\href{https://doi.org/10.1007/s00222-025-01347-8}{doi:10.1007/s00222-025-01347-8},
+\href{https://arxiv.org/abs/2310.07681}{arXiv:2310.07681v2}.
+\end{thebibliography}
+\end{document}

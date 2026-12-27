@@ -1,0 +1,19 @@
+# v1.1.1 | 2026-12-27 | omoriray
+# Keep the release root explicit and local research directories private.
+/*
+!/.gitignore
+!/.github/
+!/.zenodo.json
+!/CITATION.cff
+!/README.md
+!/paper/
+!/scripts/
+__pycache__/
+*.py[cod]
+*.log
+*.aux
+*.toc
+*.out
+*.xdv
+*.synctex.gz
+/paper/fonts.conf
