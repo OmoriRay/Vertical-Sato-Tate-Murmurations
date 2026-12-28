@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '3.0.0';
-const date = '2026-12-28';
+const version = '4.0.0';
+const date = '2026-12-29';
 const authors = ['omoriray'];
 const read = path => readFileSync(path, 'utf8');
 const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|Missing character:|^!|^error:/im;
@@ -22,7 +22,7 @@ function inspect(path) {
   assert.equal(bad, -1, path + ' invalid text byte at ' + bad);
   if (path.endsWith('.log')) assert.doesNotMatch(read(path), problems, path);
 }
-for (const path of ['paper', 'scripts', 'README.md', 'CITATION.cff', '.zenodo.json', '.github']) {
+for (const path of ['paper', 'scripts', 'README.md', 'CITATION.cff', '.zenodo.json', '.github', '.gitignore']) {
   inspect(path);
 }
 
@@ -42,7 +42,7 @@ for (const path of ['paper/main.tex', 'README.md', 'CITATION.cff', '.zenodo.json
 for (const path of ['paper/main.tex', 'README.md', 'scripts/verify_certificates.py']) {
   assert.doesNotMatch(read(path), /40['\u2032\u2019]|\\tag\*?\{/, path);
 }
-assert.ok(main.includes('\\date{December 28, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{December 29, 2026 (v' + version + ')}'));
 assert.match(body, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
 assert.ok(body.includes('The accompanying v' + version + ' repository'));
 assert.ok(body.includes(authors[0] + ' is the sole responsible author'));
@@ -61,6 +61,7 @@ if (logs.length) {
     return Number(output[1]);
   });
   assert.equal(pages[0], pages[1], 'Manuscript page counts differ');
+  assert.ok(read('README.md').includes(pages[0] + ' pages each'), 'Update PDF page count');
   console.log('PASS two clean TeX logs, ' + pages[0] + ' pages each');
 }
 
@@ -96,14 +97,14 @@ const cff = read('CITATION.cff');
 assert.ok(cff.includes('version: ' + version) && cff.includes('date-released: ' + date));
 assert.deepEqual([...cff.matchAll(/^\s*title: "(.+)"$/gm)].map(m => m[1]),
   [metadata.title, metadata.title]);
-assert.ok(cff.includes('Preprint v' + version + ', December 28, 2026.'));
+assert.ok(cff.includes('Preprint v' + version + ', December 29, 2026.'));
 for (const bound of ['2/3', '1/9', '1/356', '3/4', '1/184']) {
   assert.ok(body.includes('<' + bound), 'Missing manuscript bound ' + bound);
   for (const source of [metadata.description, read('README.md')]) {
     assert.ok(source.includes('< ' + bound), 'Missing release bound ' + bound);
   }
 }
-for (const path of ['README.md', '.github/workflows/ci.yml']) {
+for (const path of ['README.md', '.github/workflows/ci.yml', '.gitignore']) {
   const data = read(path);
   for (const token of [version, date, ...authors]) assert.ok(data.includes(token), path + ' missing ' + token);
 }
@@ -114,8 +115,18 @@ assert.ok(body.includes('Y_5=X^{9/2+\\delta}'));
 for (const source of [metadata.description, read('README.md')]) {
   assert.ok(source.includes('X^(9/2+delta)'));
 }
-for (const script of ['scripts/verify_certificates.py', 'scripts/verify_v3.py']) {
-  assert.ok(read(script).split('\n')[0].includes('v' + version));
+for (const source of [metadata.description, read('README.md')]) {
+  for (const value of ['36/35', '0.213037 < v_* < 0.213038', 'sqrt(8/35)/pi', '2/(3 pi)', 'sqrt(3)/(2 pi)']) {
+    assert.ok(source.includes(value), 'Missing v4 result ' + value);
+  }
+}
+for (const [script, suite] of [
+  ['scripts/verify_certificates.py', '3.0.0'],
+  ['scripts/verify_v3.py', '3.0.0'],
+  ['scripts/verify_v4.py', version],
+]) {
+  assert.ok(read(script).split('\n')[0].includes('v' + suite));
+  assert.ok(read('README.md').includes('python -B ' + script));
   execFileSync('python', ['-B', script], { stdio: 'inherit' });
 }
 console.log('PASS ASCII, manuscript sync, labels, citations, release metadata and available logs');

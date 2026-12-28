@@ -1,4 +1,4 @@
-# v3.0.0 | 2026-12-28 | omoriray
+# v4.0.0 | 2026-12-29 | omoriray
 name: Preprint checks
 on: [push, pull_request]
 permissions:
@@ -14,4 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node .github/check.mjs
+      - name: Check both editions and all three certificate suites
+        run: node .github/check.mjs

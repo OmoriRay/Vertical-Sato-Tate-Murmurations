@@ -32,7 +32,7 @@ pdfauthor={omoriray}}
 \title[Odd Fricke traces and vertical asymmetry]{Odd Fricke traces across the prime-power transition
 and vertical Sato--Tate asymmetry}
 \author{omoriray}
-\date{December 28, 2026 (v3.0.0)}
+\date{December 29, 2026 (v4.0.0)}
 \subjclass[2020]{Primary 11F30, 11F72; Secondary 11L05, 11N36, 11G05}
 \keywords{Murmurations, Fricke involution, vertical Sato--Tate distribution,
 quadratic large sieve, Kloosterman sums}
@@ -43,10 +43,17 @@ Sato--Tate asymmetry in ordinary and angular $L^2$. A nonzero cubic
 moment gives sharp lower bounds in both norms, in the uniform norm
 and in scaled first Wasserstein distance. We determine all four
 constants at the first nonzero higher odd ratio.
+At each squarefree level $N$ with $\log p=o(\log N)$ we sum a
+growing band of odd modes in closed form. As $p\to\infty$ the
+projection of the normalized asymmetry tends uniformly to
+$-2\sqrt{1-t^2}/\pi$. This gives stronger lower bounds for
+three discrepancies without any hypothesis on the omitted modes.
 For root-number-reflected newforms of fixed even weight at squarefree
 levels of size $X$, the ratio of the $m$th Chebyshev moment to the
 first tends to one for fixed odd $m\ge3$ when $p\to\infty$ and
-$p^m=o(X)$. On level intervals of length $X^{1-\beta}$,
+$p^m=o(X)$. In weight two on shrinking relative windows the
+limiting ratio changes sign before the first nonzero lattice point
+enters. On level intervals of length $X^{1-\beta}$,
 $0\le\beta<3/4$, we obtain power decay for
 $p^m/X\asymp X^\theta$ whenever $0<\theta<(6-10\beta)/9$
 or, for some integer $b\ge3$,
@@ -78,9 +85,13 @@ The effective position $p^m/X$ and the common lattice profile
 already occur in the literature. Section~\ref{comparison} compares
 the ranges after rescaling. Our three main results are unconditional.
 Theorem~\ref{th:a} expresses two discrepancy energies as sums of
-squares and relates them to transport. Theorem~\ref{th:b} locates
+squares and relates them to transport.
+Propositions~\ref{individual} and~\ref{raw} apply these identities
+to single levels. They distinguish two candidate shapes for the
+bias and quantify their separation. Theorem~\ref{th:b} locates
 the prime-power transition for each fixed odd mode, including on
-short level intervals. For $p\asymp X$, even $p^3/X$ has order
+short level intervals. Proposition~\ref{threshold} locates the
+weight-two sign change. For $p\asymp X$, even $p^3/X$ has order
 $X^2$, outside that theorem. Theorem~\ref{th:c} averages over primes.
 It bounds the length of the finite expansion by counting
 discriminants with a specified square divisor.
@@ -393,19 +404,155 @@ factor $1/2$.
 In particular the cubic coprime sum must compensate the first
 moment for cubic cancellation.
 
-If $4n<X$ only zero survives. Since
+If $4n<N$ only zero survives. Since
 $\sigma_1(p^{2j+1})=(1+p)\sum_{b=0}^j p^{2b}$, the zero formulas give
-\[
+\begin{equation}\label{zeroonly}
  S_m-\sigma_1(p^j)p^{-j}S_1
  =-\iota\,\frac{\sigma_1(p^{2j+1})-(1+p)\sigma_1(p^j)}{\sqrt n}
  =O(\iota\sqrt n).
-\]
-We justify division uniformly in Section~\ref{division}.
+\end{equation}
+For $4n<X$ we justify division after averaging in Section~\ref{division}.
 For the good-level atoms $r_3=M_3/M_1$. When $p^3=o(X)$,
 Proposition~\ref{sharp} gives four positive lower limits, at least
 the displayed constants for $p\to\infty$ and those constants times
 $1+1/p$ for fixed $p$. Sharpness concerns abstract measures.
 
+\subsection{A growing projection at a single level}
+Let $\nu_N$ be the uniform probability on the multiset of
+$w_f\lambda_f(p)/2$ at one level, and $B_N=\nu_N(U_1)$.
+Put $D_N=A_{\nu_N}/B_N$ and $E_N=D_N-\Psi$ when defined.
+Write $\Pi_L$ for sine projection through frequency $L$ in
+$x=\arccos t\in[0,\pi]$, evaluated back at $t$.
+
+\begin{proposition}[Individual levels]\label{individual}
+Let $N\to\infty$ through squarefree levels and $p\nmid N$ through
+odd primes, possibly fixed, with $\log p=o(\log N)$. Fix
+$0<\eta<1$ and let $L=2J+1$ be the largest odd integer with
+$p^L\le N^{1-\eta}$. Then $L\to\infty$, $S_1(N)>0$ eventually
+and, uniformly for $0\le j\le J$,
+\begin{equation}\label{ratios}
+ \frac{S_{2j+1}(N)}{S_1(N)}
+ =\sum_{b=0}^j p^{-b}+O_\eta(\iota N^{-\eta/4}).
+\end{equation}
+Define on $[-1,1]$
+\begin{equation}\label{psip}
+ \Psi_p(t)=-\frac{\sqrt p}{\pi}
+ \arctan\!\left(\frac{2\sqrt p\sqrt{1-t^2}}{p-1}\right),
+ \qquad \Psi_{\rm tr}(t)=-\frac2\pi\sqrt{1-t^2}.
+\end{equation}
+Then
+\begin{equation}\label{projected}
+ \|\Pi_L D_N-\Psi_p\|_\infty
+ \ll_\eta \frac{p^{-J-1}}{2J+3}+\iota N^{-\eta/4}\log(2L),
+ \qquad \|\Psi_p-\Psi_{\rm tr}\|_\infty\ll p^{-1}.
+\end{equation}
+For every even $k\ge4$ the ratios are exact and the estimates
+effective. In weight two the implied constant and the onset of
+positivity from the proof are ineffective.
+\end{proposition}
+
+\begin{proof}
+The logarithmic condition gives $L\to\infty$, and $N^\eta>4$
+puts every retained mode in \eqref{zeroonly}. For $k\ge4$ we
+have $\sqrt p S_1=Z>0$. In weight two the fundamental discriminant
+of $\mathbb Q(\sqrt{-pN})$ is $-pN$ or $-4pN$, since $pN$ is
+squarefree. Its class number occurs in $H(4pN)$, with unit
+weight for large $N$. Siegel's theorem \cite[Ch.~5]{ik} gives
+$Z\gg_\eps(pN)^{1/2-\eps}$ ineffectively. Take $\eps=\eta/8$.
+As $p\le N$, this gives $Z/\sqrt p\gg_\eta N^{1/2-\eta/4}$,
+whereas $(1+p)/\sqrt p=N^{o(1)}$. Hence $S_1$ has the same
+lower bound, which also ensures a nonempty family. Divide
+\eqref{zeroonly} and use $\sqrt n\le N^{(1-\eta)/2}$.
+
+Write $a_{-1}=0$ and $a_i=S_i/S_1$ for positive odd $i$.
+The proof of Theorem~\ref{th:a} applied before subtracting
+$U_1\ST$ gives
+\[
+ (\Pi_L D_N)(\cos x)=-\frac2\pi\sum_{j=0}^J
+ (a_{2j+1}-a_{2j-1})\frac{\sin((2j+1)x)}{2j+1}.
+\]
+In particular the first increment is one. By \eqref{ratios}
+the increments are $p^{-j}$ up to twice the uniform error,
+giving the harmonic loss in \eqref{projected}. For
+$z=p^{-1/2}\exp(ix)$, absolute convergence gives
+\begin{equation}\label{oddseries}
+ \sum_{j\ge0}p^{-j}\frac{\sin((2j+1)x)}{2j+1}
+ =\frac{\sqrt p}{2}\Im\log\frac{1+z}{1-z}
+ =-\frac{\pi}{2}\Psi_p(\cos x).
+\end{equation}
+Indeed multiplying numerator and denominator by $1-\bar z$
+leaves numerator $1-1/p+2i\sin x/\sqrt p$ in the right half-plane,
+so the argument continuous from $z=0$ is the principal arctangent.
+The absolute tail is at most $p^{-J-1}/((2J+3)(1-1/p))$.
+Keeping only $j=0$ also proves the last estimate.
+\end{proof}
+
+Jeong, Oh and Yang \cite[Conjecture 2 and the discussion following it]{joy}
+describe $\Psi_{\rm tr}$ as the first variation under translation.
+Their conjectured $L^2$ profile for elliptic curves is the tilt
+$\Psi_{\rm tilt}=\Psi$ of Section~2. Here the translated limit
+holds uniformly for the growing projections as $p\to\infty$ in
+the stated regime. This compares different families and prime
+ranges. No bound on $D_N-\Pi_L D_N$ is implied.
+
+\subsection{Lower bounds without smoothing}
+\begin{proposition}\label{raw}
+Under the hypotheses of Proposition~\ref{individual}, use the
+Jordan probabilities and scale of Theorem~\ref{th:a} at each $N$.
+For the unprojected discrepancy one has
+\begin{align*}
+ \liminf\|E_N\|_2&\ge\frac{\sqrt{8/35}}{\pi}
+       &&\simeq 0.152181,\\
+ \liminf\|E_N\|_\infty&\ge\frac{2}{3\pi}
+       &&\simeq 0.212207,\\
+ \liminf V W_1(P,Q)&\ge\frac{\sqrt3}{2\pi}
+       &&\simeq 0.275664.
+\end{align*}
+For $p\to\infty$ the cubic bounds alone give $\sqrt5/16$, $1/6$
+and $1/6$, respectively.
+\end{proposition}
+\begin{proof}
+Pass along any subsequence to a further one where $p$ is fixed
+or tends to infinity. Put $D=\Psi_p$ or $\Psi_{\rm tr}$,
+respectively, and $E_*=D-\Psi$. For every polynomial $q$,
+\[
+ \int_0^1 E_N q\,dt\longrightarrow \int_0^1 E_* q\,dt
+ \qquad\text{if $q$ is even}.
+\]
+Indeed double both integrals by reflection. The test function
+$q(\cos x)\sin x$ is a finite sine sum, so projection leaves
+the pairing unchanged for large $L$. Now apply \eqref{projected}.
+For $s=2,\infty,1$, H\"older's inequality therefore gives
+\[
+ \liminf\|E_N\|_s\ge
+ \sup_{q\ne0\ {\rm even\ polynomial}}
+ \frac{|\int_0^1 E_*q\,dt|}{\|q\|_{s'}}=\|E_*\|_s,
+ \qquad 1/s+1/s'=1 .
+\]
+Polynomials in $t^2$ approximate every continuous test on $[0,1]$
+uniformly by approximation in the variable $t^2$. Use $E_*$,
+continuous bumps near a maximum of $|E_*|$ with the appropriate
+sign, and $E_* / (|E_*|+\delta)$ as $\delta\downarrow0$,
+respectively. This argument needs no uniform variation bound.
+
+For $p\to\infty$ the difference is
+\[
+ E_\infty(t)=\Psi_{\rm tr}(t)-\Psi(t)
+ =\frac{2}{3\pi}\sqrt{1-t^2}(1-4t^2)
+ =-\frac{2}{3\pi}\sin(3x).
+\]
+The sine attains modulus one. The squared polynomial factor
+integrates to $1-9/3+24/5-16/7=18/35$ after including $1-t^2$.
+The derivative of $t(1-t^2)^{3/2}$ is $\sqrt{1-t^2}(1-4t^2)$,
+which changes sign at $1/2$. Thus $\|E_\infty\|_1$ is
+$2/(3\pi)$ times $2(1/2)(3/4)^{3/2}$. Apply $VW_1=2\|E_N\|_1$.
+
+For fixed $p$, \eqref{oddseries} gives
+$E_*=(1+1/p)E_\infty+R_p$ with
+$\|R_p\|_\infty\le 2/(5\pi p(p-1))$ by summing from $j=2$.
+Since $2/(5\pi(p-1))<\|E_\infty\|_1$ for $p\ge3$,
+the reverse triangle inequality improves all three limits inferior.
+\end{proof}
 
 \section{An absolute average tail}
 Fix a smooth $0\le H_0\le1$ on $[0,\infty)$ equal to one through
@@ -639,7 +786,7 @@ Use $L_0=X^{6/5}v^{2/5}$, $R_s=X^{1/5}v^{-1/10}$.
 Restoring means by \eqref{means} costs no more. Multiplication
 by $\sqrt v/X$ gives $X^{-1/5+\eps}v^{3/5}$.
 
-\subsection{Summing the lattice and dividing}
+\subsection{Summing the lattice and dividing}\label{fullproduct}
 Write $C^{[p]}(r)=C^{[p]}(1)\sum_{d\mid r}g(d)$, where $g$ is
 multiplicative on squarefree integers and zero elsewhere,
 $g(p)=0$, $g(\ell)=c_\ell(0)/c_\ell(1)-1=O(\ell^{-2})$ otherwise.
@@ -679,10 +826,23 @@ $O_\eps(\lambda_H^{-1/2}v^{-1/2+\eps})$ when
 $\lambda_H\sqrt v\ge1$. Otherwise use $O(v^{-1/4})$.
 
 We give the first-moment estimate for both types of windows below.
-For $v\to v_0>0$ fixed the proof of \eqref{profile} works with
-constants depending on a lower bound for $v$. Continuity gives
-the limit with $G_k$ in place of $G_k^{[p]}$ and with the
-factor $p^2/(p^2-1)$ replaced by one.
+For $v\to v_0>0$ and $p\to\infty$, \eqref{profile} has the limit
+obtained by using $G_k(v_0/u)$ and replacing $p^2/(p^2-1)$ by one.
+Indeed on compact subintervals of $(0,\infty)$ the same proof
+works with $1+\sqrt v$ for the lattice count and $T\asymp X$.
+Only boundedly many continuous summands occur, including at entry
+since $f_k(\pm1)=0$, and $c_p(r)=1+O(p^{-2})$ uniformly.
+
+\begin{remark}[The prime must grow]\label{fixedprime}
+Take $k=4$, $p=3$, $X=8\cdot3^m$ with odd $m\to\infty$.
+Then $v=1/8$ and only zero contributes for all $u\in[1,2]$.
+Since $c_3(0)=35/32$, the actual limiting main term divided by
+the full-product prediction is
+\[
+ \frac{9}{8c_3(0)}=\frac{36}{35}\ne1.
+\]
+Thus uniformity in the odd order does not remove the local factor.
+\end{remark}
 
 \subsection{Short level intervals}
 Take the indicator of $[X,X+H]$ in the level variable and put
@@ -847,6 +1007,58 @@ $\iota$, so positivity also ensures a nonempty weighted family.
 In the numerator the completion cost uses $O(k)$ variation,
 the absolute estimates use $|f_k|\le1$, and the pointwise lattice
 estimate costs $O(k^2)$. This proves Theorem~\ref{th:b}.
+
+\subsection{A sign change below the first lattice point}
+\begin{proposition}\label{threshold}
+Take $k=2$, $H=X^{1-\beta}$ with fixed $0<\beta<3/4$, and
+odd $m=2j+1\ge3$. If $p\to\infty$ and $v=p^m/X\to v_0\in(0,1/4)$,
+then
+\begin{equation}\label{crossing}
+ \frac{M_m}{M_1}\longrightarrow 1-\frac{\pi\sqrt{v_0}}{C(0)},
+ \qquad 0.213037<v_*=\left(\frac{C(0)}{\pi}\right)^2<0.213038 .
+\end{equation}
+The limit is positive below $v_*$ and negative above it up to
+$1/4$, where the indices $r=\pm1$ first meet the support boundary.
+\end{proposition}
+\begin{proof}
+Let $B_H$ count good squarefree levels in the interval, divided
+by $H$. By \eqref{pairtail} and Section~\ref{division},
+$B_H\to d_S$ and $A_1\to d_SC(0)/\pi$, since $p\ll X^{1/3}$,
+$c_p(0)\to1$ and $J_H(1)\to1$. Eventually $4n<X$.
+Summing \eqref{zeroonly} without discarding the divisor term gives
+\[
+ \frac{A_m}{A_1}=\sum_{b=0}^j p^{-b}
+ -\frac{B_H}{A_1}\sqrt v\,
+ \frac{\sigma_1(n)-(1+p)\sigma_1(p^j)}{n}.
+\]
+Here $\sigma_1(n)/n=1+O(1/p)$ and
+$(1+p)\sigma_1(p^j)/n\ll p^{-j}$ uniformly. This proves the limit
+and its strict decrease. For $\beta=0$ the factor $J_H(1)$
+would remain in the denominator of the subtracted term.
+
+Here is a rational certificate for the location of the zero.
+Take $Y=10^6$, $S=10^{18}$, $P_Y=\prod_{\ell\le Y} c_\ell(0)$.
+Since $0<c_\ell(0)-1<1/\ell^2$, the omitted product is bounded by
+$\prod_{n>Y}(1-1/n^2)^{-1}=(Y+1)/Y$ by telescoping.
+Start $l=h=S$. For the $78{,}498$ primes through $Y$ in increasing
+order (sieve multiples from each prime square), put
+$d=(\ell+1)(\ell^2-1)$ and update
+\[
+ l\gets l+\lfloor l\ell/d\rfloor,\qquad
+ h\gets h+\lceil h\ell/d\rceil .
+\]
+Induction gives the following outward bounds at the final step,
+\[
+ 1450032047085204476=l\le SP_Y\le h=1450032047085282974.
+\]
+For $\pi=16\arctan(1/5)-4\arctan(1/239)$ use respectively
+10 and 3 terms of the alternating series and then 11 and 4 terms
+for the other endpoint. The identity follows by tangent doubling
+twice and subtraction, giving tangent one for the quarter angle
+in $(0,\pi/2)$. Thus $a=3141592653589<10^{12}\pi<a+1$.
+Squaring $10^{12}l/(S(a+1))$ and $10^{12}h(Y+1)/(SaY)$ and
+cross multiplying gives the strict bounds in \eqref{crossing}.
+\end{proof}
 
 \subsection{Comparison on a common scale}\label{comparison}
 Use $\sqrt X$ times the naturally averaged $w_f\lambda_f(p^m)$,
@@ -1718,7 +1930,7 @@ remaining contribution is $O_\eps(X^{\gamma-a+\eps})$.
 An infinite supremum may equivalently be approached by finite
 truncations because of the shell decay.
 
-\subsection{One large prime factor}
+\subsection{One large prime factor}\label{largeprime}
 If $\ell\mid q$ exceeds $X^{1-4\varrho}$ it divides $Q_q$. Write
 $f_q=F_{A_\ell} B$ with remaining period
 $r_0=q/\ell\le X^{\gamma+4\varrho}$. The finite Fourier coefficients
@@ -1739,8 +1951,19 @@ below $1/24$ gives, up to $X^{O(\eps)}$, the normalized bound
  (1+\ell/X)^{1/6}\ell^{-1/24}
  \ll X^{-1}+X^{37\varrho/6+\gamma/2-1/24}.
 \]
-Indeed for $\ell\le X$ the modulus loss in the exponent is at
-most $4\varrho/24$, and for $\ell>X$ it is at most $\gamma/8$.
+For $\ell\le X$ use $\sqrt{r_0}\ll X^{\gamma/2+2\varrho}$
+and $\ell^{-1/24}\le X^{-1/24+4\varrho/24}$.
+For $\ell>X$, retain $r_0=q/\ell\ll X^{1+\gamma}/\ell$ to get
+\[
+ \sqrt{r_0}(\ell/X)^{1/6}\ell^{-1/24}
+ \ll X^{\gamma/2-1/24}(X/\ell)^{3/8}
+ \le X^{\gamma/2-1/24}.
+\]
+The FKM saving $1/24$ must cover the smooth weight parameter
+$Q_{\rm FKM}=X^{4\varrho}$, the Fourier and modulus losses
+$2\varrho+\gamma/2+4\varrho/24$ and the target $\varrho$.
+Thus $172\varrho+12\gamma<1$, giving $\gamma<1/184$ as
+$a\downarrow\gamma$ and $\varrho\downarrow\gamma$.
 Since $43\varrho/6+\gamma/2<1/24$, \eqref{wavg} proves \eqref{target}
 for these moduli. Arbitrary prime multipliers would preclude
 this application.
@@ -1864,7 +2087,7 @@ These finite calculations test normalizations and identities.
 They provide no asymptotic estimate.
 
 \section*{Data and Code Availability}
-The accompanying v3.0.0 repository provides two Python programs
+The accompanying v4.0.0 repository provides three Python programs
 using only the standard library. No external dataset is needed.
 The first checks \eqref{sieved} at 13,066 frequencies in cyclotomic
 rings. Omitting the sieve fails in 166 of 384 groups.
@@ -1878,6 +2101,9 @@ The second checks Proposition~\ref{survive} through $m=43$,
 Burgess balances through $b=100$, cutoff optimality through $j=100$,
 \eqref{cross} on 150 blocks and power exponents at rational
 boundaries. It rejects 23 in-memory formula mutations.
+The third checks the fixed-prime correction, the sine identity,
+the three discrepancy constants and the rational bounds in
+\eqref{crossing}, with arithmetic and manuscript mutation tests.
 These tests do not certify the asymptotic proofs.
 
 \begin{thebibliography}{99}

@@ -1,8 +1,8 @@
-# Vertical-Sato-Tate-Murmurations v3.0.0
+# Vertical-Sato-Tate-Murmurations v4.0.0
 
 **Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry**
 
-omoriray | 2026-12-28
+omoriray | 2026-12-29
 
 [Public preprint](paper/main.pdf) | [Public source](paper/main.tex) |
 [Submission PDF](paper/tlms-submission.pdf) | [Submission source](paper/tlms-submission.tex)
@@ -11,6 +11,42 @@ omoriray | 2026-12-28
 
 We count embeddings of newforms at squarefree levels with fixed even
 weight. Write m = 2j+1 for the odd order and v = p^m/X.
+
+### New in v4.0.0
+
+At a single squarefree level N, take an odd prime p not dividing N with
+log p = o(log N). Fix 0 < eta < 1. Proposition 3.1 sums the sine modes
+of the normalized asymmetry through the largest odd L satisfying
+p^L <= N^(1-eta). The projection approaches, uniformly in t,
+
+~~~
+Psi_p(t) = -sqrt(p)/pi arctan(2 sqrt(p) sqrt(1-t^2)/(p-1)).
+~~~
+
+All retained trace ratios are exact for even k >= 4. The weight-two
+error uses Siegel's ineffective class-number lower bound. As p grows,
+the projections tend to the translated profile of
+[Jeong, Oh and Yang](https://arxiv.org/html/2612.40794v1), who conjecture
+the tilted profile for a different family of elliptic curves.
+
+Proposition 3.2 tests the raw discrepancy from the tilt against fixed
+polynomials. The following lower limits require no high-frequency estimate.
+
+| Discrepancy | Cubic bound as p grows | All fixed odd modes |
+| --- | --- | --- |
+| Ordinary L2 | sqrt(5)/16 | sqrt(8/35)/pi = 0.152181... |
+| Uniform | 1/6 | 2/(3 pi), about 0.212207 |
+| Scaled V W1 | 1/6 | sqrt(3)/(2 pi), about 0.275664 |
+
+For H = X^(1-beta), 0 < beta < 3/4, k = 2, odd m >= 3, p growing
+and v tending to v0 in (0, 1/4), Proposition 5.1 gives the limiting
+ratio 1 - pi sqrt(v0)/C(0). Its zero satisfies
+0.213037 < v_* < 0.213038. Section 5.4 explains why passing to the full
+product requires p to grow. At p = 3, k = 4 and X = 8 times 3^m, the
+correction is 36/35. Section 9.3 details the large-prime estimate and
+the origin of the exponent 1/184.
+
+### Main theorems
 
 | Result | Scope and conclusion |
 | --- | --- |
@@ -54,10 +90,11 @@ CI uses Python 3.13 and Node.js 22. From the repository root run
 ~~~sh
 python -B scripts/verify_certificates.py
 python -B scripts/verify_v3.py
+python -B scripts/verify_v4.py
 node .github/check.mjs
 ~~~
 
-The Node check reruns both standard-library Python suites. The first checks
+The Node check reruns all three standard-library Python suites. The first checks
 13,066 frequencies in cyclotomic rings, detects 166 groups where omitting
 the sieve fails, and tests 951 projected Kloosterman rows, 64 residue
 collision blocks, 7,329 conductor reductions and 30 square sieve counts.
@@ -66,10 +103,16 @@ oldforms and empty newspaces. Other tests cover local factors, eta products,
 extremal constants and rational exponent balances through j = 40.
 Complex Fourier comparisons, Hankel derivative quadrature and cumulative
 distances use floating point. Finite checks cannot certify the asymptotic
-proofs. The new suite adds 25,668 exact cases, including 150 joint
+proofs. The v3 suite adds 25,668 exact cases, including 150 joint
 collision blocks and 19,740 constituent pair checks. It tests sharp
 constants through m = 43, Burgess and cutoff balances through b = 100
 and j = 100, 23 manuscript mutations and three arithmetic negative controls.
+The v4 suite checks 50 fixed-prime cases and 255 trace ratios with
+their divisor corrections. It verifies the sine identity by polynomial
+interpolation at 25 rational nodes after differentiation, checks all
+three squared constants and their decimal rounding, and encloses the
+Euler product using 78,498 primes through 10^6 and a telescoping tail.
+It rejects 19 manuscript mutations and four arithmetic negative controls.
 The proofs use cited results including the trace formula, the quadratic
 large sieve, Burgess, Deligne and Fouvry--Kowalski--Michel.
 
@@ -82,7 +125,8 @@ node .github/check.mjs
 ~~~
 
 With a populated Tectonic cache, add --only-cached to each build.
-Both sources are identical. CI checks the release files and certificates.
+Both sources are identical. The v4.0.0 PDFs have 31 pages each.
+CI checks the release files and certificates.
 When local TeX logs are present, the Node check requires both completed
 builds with equal page counts and no warnings or box diagnostics.
 Citation metadata is in [CITATION.cff](CITATION.cff).
