@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '2.0.0';
+const version = '3.0.0';
 const date = '2026-12-28';
 const authors = ['omoriray'];
 const read = path => readFileSync(path, 'utf8');
@@ -90,7 +90,6 @@ assert.equal(metadata.version, version);
 assert.ok(main.includes('pdftitle={' + metadata.title + '}'));
 assert.equal(main.match(/\\title\[[^\]]+\]\{([^}]+)\}/)[1].replace(/\s+/g, ' ').replace('--', '-'),
   metadata.title);
-assert.ok(read('scripts/verify_certificates.py').split('\n')[0].includes('v' + version));
 assert.equal(metadata.publication_date, date);
 assert.deepEqual(metadata.creators.map(x => x.name), authors);
 const cff = read('CITATION.cff');
@@ -98,7 +97,7 @@ assert.ok(cff.includes('version: ' + version) && cff.includes('date-released: ' 
 assert.deepEqual([...cff.matchAll(/^\s*title: "(.+)"$/gm)].map(m => m[1]),
   [metadata.title, metadata.title]);
 assert.ok(cff.includes('Preprint v' + version + ', December 28, 2026.'));
-for (const bound of ['2/3', '1/9', '1/356']) {
+for (const bound of ['2/3', '1/9', '1/356', '3/4', '1/184']) {
   assert.ok(body.includes('<' + bound), 'Missing manuscript bound ' + bound);
   for (const source of [metadata.description, read('README.md')]) {
     assert.ok(source.includes('< ' + bound), 'Missing release bound ' + bound);
@@ -111,5 +110,12 @@ for (const path of ['README.md', '.github/workflows/ci.yml']) {
 assert.deepEqual([...cff.matchAll(/^\s*-\s+name:\s*(.+)$/gm)].map(m => m[1]), [...authors, ...authors]);
 assert.doesNotMatch(cff, /(?:family|given)-names?:/);
 assert.ok(read('README.md').includes(authors[0] + ' | ' + date));
-execFileSync('python', ['-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
+assert.ok(body.includes('Y_5=X^{9/2+\\delta}'));
+for (const source of [metadata.description, read('README.md')]) {
+  assert.ok(source.includes('X^(9/2+delta)'));
+}
+for (const script of ['scripts/verify_certificates.py', 'scripts/verify_v3.py']) {
+  assert.ok(read(script).split('\n')[0].includes('v' + version));
+  execFileSync('python', ['-B', script], { stdio: 'inherit' });
+}
 console.log('PASS ASCII, manuscript sync, labels, citations, release metadata and available logs');

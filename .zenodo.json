@@ -2,14 +2,14 @@
   "title": "Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Sharp cubic bounds for vertical Sato-Tate asymmetry and odd Fricke traces at squarefree levels. Short intervals of length X^(1-beta) admit a range of power decay for each 0 <= beta < 2/3. For primes of order X, the cubic expansion has logarithmic savings through X^(1+gamma) for 0 < gamma < 1/9 with the convolution coefficients, and power savings from X to X^(1+gamma) for 0 < gamma < 1/356 also with coefficient one. The longer signed modulus sums and frequency tails remain open. omoriray is the sole responsible author. OpenAI and Gemini assisted with research, drafting, internal review and computation.",
+  "description": "Sharp discrepancy and transport bounds at the first surviving odd Chebyshev ratio. For squarefree levels in intervals of length X^(1-beta), the power-decay range extends from beta < 2/3 to beta < 3/4 uniformly in the odd order under the stated size conditions. For primes of order X, the cubic expansion saves arbitrary logarithmic powers through X^(1+gamma) for 0 < gamma < 1/9 with convolution coefficients. Joint correlations of square divisors and frequencies extend the power saving on [X, X^(1+gamma)] from gamma < 1/356 to gamma < 1/184, also with coefficient one. The fifth-order cutoff X^(9/2+delta) is optimal within the stated two-term moment estimate. Longer signed sums and frequency tails remain open. omoriray is the sole responsible author. OpenAI and Gemini assisted with research, drafting, internal review and computation.",
   "keywords": [
     "Sato-Tate distribution",
     "murmurations",

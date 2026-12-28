@@ -1,4 +1,4 @@
-"""Vertical-Sato-Tate-Murmurations v2.0.0. Standard library only. Run with python -B."""
+"""Vertical-Sato-Tate-Murmurations v3.0.0. Standard library only. Run with python -B."""
 from cmath import exp
 from collections import Counter
 from fractions import Fraction as F
@@ -480,7 +480,7 @@ def band_exponents():
             assert max(-4*rho, gamma-9*rho/2, -F(1, 2)+4*rho) == -4*rho
             assert -3*rho+rho == -2*rho and -4*rho/4 == -rho
             assert -F(1, 2)+gamma/2 < gamma-a
-    print("Cubic band exponents, strict log 1/9 and power 1/356 boundaries")
+    print("Baseline cubic band exponents, strict log 1/9 and power 1/356 boundaries")
 
 
 def short_sieve():

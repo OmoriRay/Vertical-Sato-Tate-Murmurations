@@ -1,4 +1,4 @@
-# v2.0.0 | 2026-12-28 | omoriray
+# v3.0.0 | 2026-12-28 | omoriray
 name: Preprint checks
 on: [push, pull_request]
 permissions:
