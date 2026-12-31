@@ -1,8 +1,8 @@
-# Vertical-Sato-Tate-Murmurations v4.0.0
+# Vertical-Sato-Tate-Murmurations v5.0.0
 
 **Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry**
 
-omoriray | 2026-12-29
+omoriray | 2027-01-01
 
 [Public preprint](paper/main.pdf) | [Public source](paper/main.tex) |
 [Submission PDF](paper/tlms-submission.pdf) | [Submission source](paper/tlms-submission.tex)
@@ -12,7 +12,7 @@ omoriray | 2026-12-29
 We count embeddings of newforms at squarefree levels with fixed even
 weight. Write m = 2j+1 for the odd order and v = p^m/X.
 
-### New in v4.0.0
+### Results from v4.0.0
 
 At a single squarefree level N, take an odd prime p not dividing N with
 log p = o(log N). Fix 0 < eta < 1. Proposition 3.1 sums the sine modes
@@ -29,7 +29,7 @@ the projections tend to the translated profile of
 [Jeong, Oh and Yang](https://arxiv.org/html/2612.40794v1), who conjecture
 the tilted profile for a different family of elliptic curves.
 
-### Corollary 3.2 of Theorem B (awaiting independent review)
+### New in v5.0.0: Corollary 3.2 of Theorem B (awaiting independent review)
 
 Fix even k >= 2, c > 0 and 0 < beta < 3/4. Choose an integer b >= 3
 above 1/(3-4 beta), then a fixed odd m >= 5 with

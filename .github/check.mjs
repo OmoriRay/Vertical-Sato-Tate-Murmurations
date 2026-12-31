@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '4.0.0';
-const date = '2026-12-29';
+const version = '5.0.0';
+const date = '2027-01-01';
 const authors = ['omoriray'];
 const read = path => readFileSync(path, 'utf8');
 const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|Missing character:|^!|^error:/im;
@@ -42,7 +42,7 @@ for (const path of ['paper/main.tex', 'README.md', 'CITATION.cff', '.zenodo.json
 for (const path of ['paper/main.tex', 'README.md', 'scripts/verify_certificates.py']) {
   assert.doesNotMatch(read(path), /40['\u2032\u2019]|\\tag\*?\{/, path);
 }
-assert.ok(main.includes('\\date{December 29, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{January 1, 2027 (v' + version + ')}'));
 assert.match(body, /\\usepackage\[[^\]]*\bhypertexnames=false\b[^\]]*\]\{hyperref\}/);
 assert.ok(body.includes('The accompanying v' + version + ' repository'));
 assert.ok(body.includes(authors[0] + ' is the sole responsible author'));
@@ -97,7 +97,7 @@ const cff = read('CITATION.cff');
 assert.ok(cff.includes('version: ' + version) && cff.includes('date-released: ' + date));
 assert.deepEqual([...cff.matchAll(/^\s*title: "(.+)"$/gm)].map(m => m[1]),
   [metadata.title, metadata.title]);
-assert.ok(cff.includes('Preprint v' + version + ', December 29, 2026.'));
+assert.ok(cff.includes('Preprint v' + version + ', January 1, 2027.'));
 for (const bound of ['2/3', '1/9', '1/356', '3/4', '1/184']) {
   assert.ok(body.includes('<' + bound), 'Missing manuscript bound ' + bound);
   for (const source of [metadata.description, read('README.md')]) {
