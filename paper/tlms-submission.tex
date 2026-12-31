@@ -14,6 +14,7 @@ pdfauthor={omoriray}}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \numberwithin{equation}{section}
@@ -39,10 +40,9 @@ quadratic large sieve, Kloosterman sums}
 \begin{document}
 \begin{abstract}
 Two Parseval identities characterize convergence of normalized vertical
-Sato--Tate asymmetry in ordinary and angular $L^2$. A nonzero cubic
-moment gives sharp lower bounds in both norms, in the uniform norm
-and in scaled first Wasserstein distance. We determine all four
-constants at the first nonzero higher odd ratio.
+Sato--Tate asymmetry in ordinary and angular $L^2$. At the first
+nonzero higher odd ratio we give sharp bounds in both norms, the
+uniform norm and scaled first Wasserstein distance.
 At each squarefree level $N$ with $\log p=o(\log N)$ we sum a
 growing band of odd modes in closed form. As $p\to\infty$ the
 projection of the normalized asymmetry tends uniformly to
@@ -60,6 +60,9 @@ or, for some integer $b\ge3$,
 \[
  0<\theta<\frac{6b-2-8b\beta}{2b^2+5b+1}.
 \]
+For each $c>0$ we find sequences with $p\to\infty$, $p\le N^c$
+where the normalized asymmetry and every growing projection stay
+separated from the translated profile.
 Averaging over primes $p\asymp X$ leaves a finite signed remainder
 in each higher odd mode. The cubic expansion with convolution
 coefficients saves arbitrary powers of the logarithm through
@@ -90,7 +93,12 @@ Propositions~\ref{individual} and~\ref{raw} apply these identities
 to single levels. They distinguish two candidate shapes for the
 bias and quantify their separation. Theorem~\ref{th:b} locates
 the prime-power transition for each fixed odd mode, including on
-short level intervals. Proposition~\ref{threshold} locates the
+short level intervals. Corollary~\ref{obstruction} uses its signed
+average to select a level in each such window at $X=p^{m-1}$.
+For nondecreasing prime bounds, subpower growth is necessary and
+sufficient for uniform approximation of $\Psi_p$ by some growing
+projection. Convergence of the full profile in that range remains
+open. Proposition~\ref{threshold} locates the
 weight-two sign change. For $p\asymp X$, even $p^3/X$ has order
 $X^2$, outside that theorem. Theorem~\ref{th:c} averages over primes.
 It bounds the length of the finite expansion by counting
@@ -494,6 +502,86 @@ $\Psi_{\rm tilt}=\Psi$ of Section~2. Here the translated limit
 holds uniformly for the growing projections as $p\to\infty$ in
 the stated regime. This compares different families and prime
 ranges. No bound on $D_N-\Pi_L D_N$ is implied.
+
+\subsection{An obstruction at arbitrarily small positive powers}
+\begin{corollary}\label{obstruction}
+Fix even $k\ge2$, $c>0$ and $0<\beta<3/4$. Choose an integer
+$b\ge3$ with $b>1/(3-4\beta)$ and then a fixed odd $m\ge5$ with
+\[
+ \theta=\frac1{m-1}<\min\left\{c,\frac{6b-2-8b\beta}{2b^2+5b+1}\right\}.
+\]
+For every sufficiently large odd prime $p$, put $X=p^{m-1}$ and
+$H=X^{1-\beta}$. There exists a squarefree $N\in[X,X+H]$ with
+$p\nmid N$, $p\le N^c$ and $S_1(N)>0$ such that
+\begin{equation}\label{witness}
+ \int_0^1(D_N-\Psi_{\rm tr})U_{m-1}\,dt\ge\frac{1-o(1)}{2m}.
+\end{equation}
+For $F=D_N-\Psi_{\rm tr}$, with ordinary norms on $[0,1]$ and
+$\|F\|_{2,a}^2=\int_0^1|F(t)|^2\,dt/\sqrt{1-t^2}$, we have
+\begin{align*}
+ \liminf\|F\|_2&\ge\frac{\binom{2m}{m}}{4^m\sqrt{2m-1}},
+ &\liminf\|F\|_{2,a}&\ge\frac1{m\sqrt\pi},\\
+ \liminf\|F\|_\infty&\ge\frac1{2m},
+ &\liminf\|F\|_1&\ge\frac1{4m}.
+\end{align*}
+All bounds persist with $\Psi_p$ in place of $\Psi_{\rm tr}$,
+with $\Pi_L D_N$ in place of $D_N$ whenever $L\ge m$ eventually,
+or with both changes. For each fixed $1\le L<m$ the projection
+converges uniformly to $\Psi_{\rm tr}$ along these levels.
+\end{corollary}
+\begin{proof}
+Here $v=p=X^\theta$. At every good squarefree level in the window
+$4p<N$ and $\sqrt p S_1=Z-\iota(1+p)$. In weight two, as in
+Proposition~\ref{individual}, Siegel gives
+$Z\gg_\eps p^{m/2-m\eps}$ ineffectively. Taking $0<\eps<1/(2m)$
+gives $S_1\gg_\eps p^{(m-1)/2-m\eps}>0$. In higher weights $Z>0$
+suffices. For odd $1\le i<m$, $4p^i<N$ eventually, so
+\eqref{zeroonly} gives uniformly, with $a_i=S_i/S_1$,
+\[
+ a_i=1+O(p^{-1})+O_\eps(\iota p^{-1/2+m\eps})=1+o(1).
+\]
+Theorem~\ref{th:b} gives $M_1>0$ and, cancelling the common
+dimension denominator and summing over good levels,
+\[
+ \frac{\sum_N S_1(N)a_m(N)}{\sum_N S_1(N)}
+ =\frac{M_m}{M_1}=o(1).
+\]
+Choose $N$ with $a_m(N)\le M_m/M_1$. This is one-sided and
+gives no smallness of $|a_m(N)|$.
+
+For odd $1\le i\le m$, the sine formula of
+Proposition~\ref{individual} and symmetry about $\pi/2$ give
+\[
+ \int_0^1 F U_{i-1}\,dt
+ =\int_0^{\pi/2} F(\cos x)\sin(ix)\,dx
+ =\frac{\ind_{i=1}-a_i+a_{i-2}}{2i},\qquad a_{-1}=0.
+\]
+This proves \eqref{witness}, and every fixed even polynomial of
+degree below $n=m-1$ pairs to $o(1)$. Modulo those polynomials,
+$P_n=4^{-n}\binom{2n}{n}U_n$ and $T_n=U_n/2$ by leading
+coefficients. Test against $P_n$ and $\sin(mx)$ by Cauchy--Schwarz,
+using norms $1/\sqrt{2n+1}$ in $dt$ and $\sqrt\pi/2$ in $dx$ on
+the respective half intervals. The other bounds follow from
+$\int_0^1|U_n|\,dt=1$ and $\|T_n\|_\infty=1$.
+Projection through at least $m$ preserves these pairings, and
+\eqref{psip}--\eqref{projected} change the target by $O(p^{-1})$
+uniformly. Below $m$ only the first sine coefficient has a nonzero
+limit, proving the last assertion.
+\end{proof}
+
+\begin{remark}
+Let $P(x)\ge3$ be nondecreasing. For fixed $k$, a common cutoff
+$L(N)\to\infty$ with $S_1(N)>0$ eventually and
+$\|\Pi_{L(N)}D_N-\Psi_p\|_\infty=o(1)$ uniformly over squarefree
+$N$ and odd primes $p\le P(N)$, $p\nmid N$, exists if and only if
+$\log P(x)=o(\log x)$. Indeed take the largest odd $L$ with
+$P(N)^L\le N^{1/2}$ and use the proof of Proposition~\ref{individual}.
+Otherwise $P(y)\ge y^c$ for some $c>0$ and arbitrarily large $y$.
+Choose $\theta<c$ as above and by Bertrand take a prime
+$y^\theta<p<2y^\theta$. Then $N\ge X>y$ and
+$p\le y^c\le P(N)$ eventually, contradicting uniform convergence
+by \eqref{witness}. This obstruction concerns selected sequences.
+\end{remark}
 
 \subsection{Lower bounds without smoothing}
 \begin{proposition}\label{raw}
@@ -1080,7 +1168,7 @@ Zubrilina \cite[Th.~1]{zub} & even, $1$ &
  & & $2\alpha<\beta<(4-18\alpha)/13$ & \\
 Kundu--M\"uller \cite[Th.~8.1]{km} & $2$, $2$ &
  $0<2\alpha<\beta<2/11$ & $(X^{\alpha-\beta/2}+p^{-1})/\sqrt v$\\
-Hua--Mok \cite[Th.~4.1]{hm} & $2$, $m\ge2$ &
+Hua--Mok \cite[Th.~6.1]{hm} & $2$, $m\ge2$ &
  $0<2\alpha<\beta<1/8$ & $X^{\alpha-\beta/2}/\sqrt v$\\
  & & $(m-1)\alpha<1$ & $+(1+v)/(p\sqrt v)$\\
 Cardi \cite[Th.~1.2]{cardi} & $k\asymp K$, $1$ &
@@ -1106,6 +1194,10 @@ There $p>N$ eventually. The last row takes fixed $b\ge3$, $H=X^{1-\beta}$ and
 $\sqrt X M_m=A_m/(D/(HX))$. The error in \eqref{shortdim} times the
 bounded integrated profile is absorbed by both errors. For the
 Hua--Mok row we absorbed $1/p$ using $2\sqrt v\le1+v$.
+We cite v2, Theorem~6.1 (v1, Theorem~4.1). The weight-two
+averages overlap for fixed odd $m\ge3$ in the common range.
+At $X=p^{m-1}$ in Corollary~\ref{obstruction}, however,
+$v=X^{1/(m-1)}$ precludes $(m-1)\alpha<1$ for that mode.
 
 In weight two the constants $A,B,D_0$ of Hua--Mok are
 $C(0),C(1),\kappa$, and
@@ -2102,6 +2194,7 @@ Burgess balances through $b=100$, cutoff optimality through $j=100$,
 \eqref{cross} on 150 blocks and power exponents at rational
 boundaries. It rejects 23 in-memory formula mutations.
 The third checks the fixed-prime correction, the sine identity,
+the half-interval tests in Corollary~\ref{obstruction},
 the three discrepancy constants and the rational bounds in
 \eqref{crossing}, with arithmetic and manuscript mutation tests.
 These tests do not certify the asymptotic proofs.
@@ -2129,8 +2222,9 @@ character sums}, \href{https://arxiv.org/abs/1203.5219v2}{arXiv:1203.5219v2}
 \emph{Kloosterman sheaves for reductive groups},
 Ann. of Math. \textbf{177} (2013), 241--310.
 \bibitem{hm} S. Hua and C. P. Mok,
-\emph{Universal murmuration and Hecke augmentation},
-\href{https://arxiv.org/abs/2609.00777}{arXiv:2609.00777} (2026).
+\emph{Universal murmuration and Hecke augmentation I: Powers},
+2026, \href{https://arxiv.org/abs/2609.00777v2}{arXiv:2609.00777v2}
+and \href{https://arxiv.org/abs/2609.00777v1}{v1}.
 \bibitem{ik} H. Iwaniec and E. Kowalski,
 \emph{Analytic Number Theory}, Colloq. Publ. 53, AMS, 2004.
 \bibitem{joy} K. Jeong, G. Oh and M. Yang,

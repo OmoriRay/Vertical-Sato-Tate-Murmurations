@@ -1,7 +1,9 @@
 """Exact v4.0.0 certificates. Standard library only, run with python -B."""
 from fractions import Fraction as F
-from math import isqrt
+from math import comb, isqrt
 from pathlib import Path
+
+from verify_v3 import chebyshev
 
 
 def fixed_prime():
@@ -54,6 +56,31 @@ def traces():
                 assert abs(F(correction, n)-1) <= F(2, p)
         assert F(2, 5*(p-1))**2 < F(3, 16)  # fixed-p tail vs pi ||E_inf||_1
     print("Sine derivative: 25 interpolation nodes, 255 trace ratios and corrections")
+
+
+def obstruction(sign=1, half=2):
+    # Synthetic (S_1,S_m) pairs: zero average, neither ratio small.
+    rows = ((2, -2), (1, 2))
+    mean = F(sum(y for x, y in rows), sum(x for x, y in rows))
+    assert min(F(y, x) for x, y in rows) <= mean == 0 < min(abs(F(y, x)) for x, y in rows)
+    for m in range(5, 44, 2):
+        n = m-1
+        # Model a_i=1 below m, a_m=0. Integrate F=2 sin(mx)/(pi m)
+        # using moments of sqrt(1-t^2) dt / pi on [0,1].
+        u, t = chebyshev(2, n), chebyshev(1, n)
+        beta = [F(1, 4)]
+        for j in range(n):
+            beta.append(beta[-1]*F(2*j+1, 2*j+4))
+        moments = [F(2*sign, m)*sum(u[2*i]*beta[i+j] for i in range(n//2+1))
+                   for j in range(n//2+1)]
+        assert not any(moments[:-1])
+        witness = moments[-1]*u[-1]
+        assert witness == F(1, half*m)
+        legendre = moments[-1]*F(comb(2*n, n), 2**n)
+        assert legendre**2*(2*n+1) == F(comb(2*m, m)**2, 16**m*(2*m-1))
+        assert 4*witness**2 == F(1, m*m)  # pi times angular bound squared
+        assert moments[-1]*t[-1] == F(1, 4*m)
+    print("Signed selection and half-interval pairings: 20 odd orders")
 
 
 def atan_bounds(x, terms):
@@ -135,6 +162,21 @@ FORMULAS = (
     ("psip", r"-\frac2\pi\sqrt{1-t^2}", r"-\frac1\pi\sqrt{1-t^2}"),
     ("projected", r"\|\Pi_L D_N-\Psi_p\|_\infty", r"\|D_N-\Psi_p\|_\infty"),
     ("oddseries", r"p^{-j}\frac{\sin((2j+1)x)}{2j+1}", r"p^{-j}\sin((2j+1)x)"),
+    ("obstruction", r"b>1/(3-4\beta)", r"b>1/(3-2\beta)"),
+    ("obstruction", r"\theta=\frac1{m-1}", r"\theta=\frac1m"),
+    ("witness", r"\int_0^1(D_N-\Psi_{\rm tr})U_{m-1}\,dt\ge\frac{1-o(1)}{2m}",
+     r"\int_0^1(D_N-\Psi_{\rm tr})U_{m-1}\,dt\ge\frac{1-o(1)}m"),
+    ("witness", r"\frac{\binom{2m}{m}}{4^m\sqrt{2m-1}}", r"\frac1m"),
+    ("witness", r"\|F\|_{2,a}&\ge\frac1{m\sqrt\pi}", r"\|F\|_{2,a}&\ge\frac1m"),
+    ("witness", r"\|F\|_\infty&\ge\frac1{2m}", r"\|F\|_\infty&\ge\frac1m"),
+    ("witness", r"\|F\|_1&\ge\frac1{4m}", r"\|F\|_1&\ge\frac1{2m}"),
+    ("witness", r"$L\ge m$ eventually", r"$L\ge m-1$ eventually"),
+    ("witness", r"$1\le L<m$", r"$1\le L\le m$"),
+    ("witness", r"0<\eps<1/(2m)", r"0<\eps<1/m"),
+    ("witness", r"a_m(N)\le M_m/M_1", r"|a_m(N)|\le M_m/M_1"),
+    ("witness", r"\ind_{i=1}-a_i+a_{i-2}", r"\ind_{i=1}+a_i-a_{i-2}"),
+    ("witness", r"$P(x)\ge3$ be nondecreasing", r"$P(x)\ge3$ be arbitrary"),
+    ("witness", r"\log P(x)=o(\log x)", r"\log P(x)=O(\log x)"),
     ("raw", r"\frac{\sqrt{8/35}}{\pi}", r"\frac{\sqrt{8/33}}{\pi}"),
     ("raw", r"\frac{2}{3\pi}", r"\frac{1}{3\pi}"),
     ("raw", r"\frac{\sqrt3}{2\pi}", r"\frac{\sqrt3}{4\pi}"),
@@ -169,7 +211,7 @@ def manuscript():
     validate(source)
     for _, formula, mutant in FORMULAS:
         must_fail(validate, source.replace(formula, mutant))
-    print("Rejected manuscript mutations:", len(FORMULAS), "arithmetic controls: 4")
+    print("Rejected manuscript mutations:", len(FORMULAS), "arithmetic controls: 6")
 
 
 if __name__ == "__main__":
@@ -178,6 +220,9 @@ if __name__ == "__main__":
     fixed_prime()
     sine_identity()
     traces()
+    obstruction()
+    must_fail(obstruction, -1)
+    must_fail(obstruction, 1, 1)
     pi = pi_bounds()
     discrepancy(*pi)
     threshold(*pi)

@@ -29,7 +29,35 @@ the projections tend to the translated profile of
 [Jeong, Oh and Yang](https://arxiv.org/html/2612.40794v1), who conjecture
 the tilted profile for a different family of elliptic curves.
 
-Proposition 3.2 tests the raw discrepancy from the tilt against fixed
+### Corollary 3.2 of Theorem B (awaiting independent review)
+
+Fix even k >= 2, c > 0 and 0 < beta < 3/4. Choose an integer b >= 3
+above 1/(3-4 beta), then a fixed odd m >= 5 with
+1/(m-1) < min(c, (6b-2-8b beta)/(2b^2+5b+1)). For each large odd
+prime p, set X = p^(m-1). In [X, X+X^(1-beta)] there is a squarefree
+N coprime to p with p <= N^c and S_1 > 0. The S_1-weighted mean
+selects a level with a_m = S_m/S_1 <= o(1), a one-sided bound.
+Lower odd ratios tend uniformly to one. Thus on [0,1] the integral
+of (D_N - Psi_tr) U_(m-1) is at least (1-o(1))/(2m).
+
+For either translated target Psi_tr or Psi_p, the full discrepancy
+and every projection error retaining mode m eventually have liminf
+at least binom(2m,m)/(4^m sqrt(2m-1)) in ordinary L2, 1/(m sqrt(pi))
+in angular L2 with measure dt/sqrt(1-t^2), 1/(2m) in uniform norm
+and 1/(4m) in ordinary L1, all on [0,1]. Each fixed positive integer
+cutoff below m gives uniform convergence on these selected sequences.
+
+For a nondecreasing bound P(x) >= 3, some common cutoff L(N) tending
+to infinity approximates Psi_p uniformly over good odd primes
+p <= P(N) at all large squarefree levels if and only if
+log P(x) = o(log x). Full convergence for subpower primes remains open.
+The weight-two averages overlap with [Hua and Mok, v2, Theorem 6.1](https://arxiv.org/html/2609.00777v2)
+([v1, Theorem 4.1](https://arxiv.org/pdf/2609.00777v1)) in their common
+range. The selected mth mode lies at the excluded growth boundary.
+
+### Further v4.0.0 results
+
+Proposition 3.3 tests the raw discrepancy from the tilt against fixed
 polynomials. The following lower limits require no high-frequency estimate.
 
 | Discrepancy | Cubic bound as p grows | All fixed odd modes |
@@ -112,7 +140,8 @@ their divisor corrections. It verifies the sine identity by polynomial
 interpolation at 25 rational nodes after differentiation, checks all
 three squared constants and their decimal rounding, and encloses the
 Euler product using 78,498 primes through 10^6 and a telescoping tail.
-It rejects 19 manuscript mutations and four arithmetic negative controls.
+It also tests signed selection and half-interval pairings through m = 43.
+It rejects 33 manuscript mutations and six arithmetic negative controls.
 The proofs use cited results including the trace formula, the quadratic
 large sieve, Burgess, Deligne and Fouvry--Kowalski--Michel.
 
@@ -125,7 +154,7 @@ node .github/check.mjs
 ~~~
 
 With a populated Tectonic cache, add --only-cached to each build.
-Both sources are identical. The v4.0.0 PDFs have 31 pages each.
+Both sources are identical. The local PDFs have 32 pages each.
 CI checks the release files and certificates.
 When local TeX logs are present, the Node check requires both completed
 builds with equal page counts and no warnings or box diagnostics.
