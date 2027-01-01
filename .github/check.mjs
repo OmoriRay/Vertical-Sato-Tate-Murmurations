@@ -124,6 +124,7 @@ for (const [script, suite] of [
   ['scripts/verify_certificates.py', '3.0.0'],
   ['scripts/verify_v3.py', '3.0.0'],
   ['scripts/verify_v4.py', version],
+  ['scripts/verify_short.py', version],
 ]) {
   assert.ok(read(script).split('\n')[0].includes('v' + suite));
   assert.ok(read('README.md').includes('python -B ' + script));

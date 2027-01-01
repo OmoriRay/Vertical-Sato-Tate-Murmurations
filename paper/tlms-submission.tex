@@ -60,6 +60,9 @@ or, for some integer $b\ge3$,
 \[
  0<\theta<\frac{6b-2-8b\beta}{2b^2+5b+1}.
 \]
+The sign change holds unconditionally for $0<\beta<19/24$.
+Hybrid quadratic Lindel\"of gives decay for $3/4\le\beta<19/24$
+and $0<\theta<19/12-2\beta$.
 For each $c>0$ we find sequences with $p\to\infty$, $p\le N^c$
 where the normalized asymmetry and every growing projection stay
 separated from the translated profile.
@@ -98,7 +101,9 @@ average to select a level in each such window at $X=p^{m-1}$.
 For nondecreasing prime bounds, subpower growth is necessary and
 sufficient for uniform approximation of $\Psi_p$ by some growing
 projection. Convergence of the full profile in that range remains
-open. Proposition~\ref{threshold} locates the
+open. Section~\ref{hybrid} separates a shorter-window sieve estimate
+from a conditional extension of the transition and level selection.
+Proposition~\ref{threshold} locates the
 weight-two sign change. For $p\asymp X$, even $p^3/X$ has order
 $X^2$, outside that theorem. Theorem~\ref{th:c} averages over primes.
 It bounds the length of the finite expansion by counting
@@ -2147,6 +2152,262 @@ by the triangle inequality in both directions. The comparison
 of the two arrays requires an independent arithmetic estimate.
 \end{remark}
 
+\section{Shorter windows under quadratic Lindel\"of}\label{hybrid}
+We separate the cost of detecting squarefree levels from that of
+truncating the character series. Both enter before division by the
+first moment. The next lemma is unconditional.
+
+\subsection{A bound for large square divisors}
+\begin{lemma}\label{quarter}
+Let $H=X^h$, $0<h\le1$. Put
+\[
+ \rho_0=\max(h/2,1/4),\qquad
+ \rho=\min\{\rho_0,5/24+(h-1/4)_+\}.
+\]
+On every subinterval of $[X,X+H]$ we have
+\begin{equation}\label{newpairs}
+ \sum_N\sum_{\substack{d^2\mid N\\d>\sqrt H}}1
+ \ll_\eps X^{\rho+\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation~\eqref{pairtail} gives $\rho_0$. For $h\le1/4$ count
+$d\le 8\sqrt H$ above the cutoff directly at cost $O(\sqrt H)$.
+Use integer dyadic blocks $U<d\le2U$, $U>3\sqrt H$, for the rest,
+allowing overlap with that initial count. Write $U=X^z$. At most
+one multiple occurs per $d$, and for $f(t)=X/t^2$ we need
+$\|f(d)\|_{\R/\Z}<\delta=2H/U^2<1/4$. Set
+$\lambda_i=X/U^{2+i}$, so $|f^{(i)}|\asymp_i\lambda_i$ and
+$\lambda_{i-1}=U\lambda_i$.
+
+For $z\le13/48$ the fourth derivative estimate
+\cite[Lemma~2.1(i)]{bord} gives
+\[
+ \ll U\lambda_4^{1/10}+U(\delta\lambda_3)^{1/7}
+       +U\delta^{1/3}+(\delta/\lambda_3)^{1/3}+1.
+\]
+The four exponents are $(1+4z)/10,(1+h)/7,(z+h)/3$ and
+$(h+3z-1)/3$, all at most $5/24$.
+For $13/48\le z\le7/24$ use Trifonov's estimate in the form
+\cite[Th.~3.7]{zhao}. Here $\lambda_2\le1$, $U\lambda_2\ge1$
+and $U\delta^2=4X^{2h-3z}=o(1)$, sufficient for any fixed
+derivative comparison constant. With $q=\lambda_2$, the count
+up to $X^\eps$ is bounded by
+\begin{align*}
+ &U^{43/54}q^{4/27}+U^{4/5}q^{4/25}
+ +U^{9/10}\delta^{4/15}+U^{12/13}\delta^{4/13}\\
+ &\qquad+U^{6/7}q^{2/7}+Uq+U(q\delta)^{1/4}+q(U\delta)^{5/2}.
+\end{align*}
+At $h=1/4$ the first four exponents increase to at most
+$269/1296,31/150,25/144,1/6$, respectively. The last four
+decrease from $5/24,3/16,17/96,-13/96$. Decreasing $h$ is harmless.
+
+For $z\ge7/24$ we give the spacing argument, adapting the proof
+of Theorem~7 in \cite{ft} with a free gap cutoff. Write
+$m_u=f(u)+O(\delta)$ for the nearest integer at each counted $u$.
+For $u,u+a$ counted, the identity
+\begin{equation}\label{gapid}
+ G_a(u)=(2u-a)f(u)-(2u+3a)f(u+a)
+       =-\frac{Xa^3}{u^2(u+a)^2}
+\end{equation}
+approximates an integer within $O(H/U)=o(1)$.
+Put $R=c_0(U^4/X)^{1/3}$ with $c_0>0$ sufficiently small.
+Two successive gaps $a,b<R$ are impossible. Indeed both integers
+would vanish by \eqref{gapid}. At the middle point $w=u+a$,
+$m_w$ would then be divisible by
+\[
+ \frac{2w-3a}{(2w-3a,4a)},\qquad
+ \frac{2w+3b}{(2w+3b,4b)}.
+\]
+Their gcd is at most $3(a+b)$ by subtraction of the numerators.
+Hence $X/U^2\asymp m_w\gg U^2/(ab(a+b))$, a contradiction.
+Keep every other point, so that successive gaps are at least $R$.
+
+For a fixed gap $a$ between consecutive retained points, count its
+starting points. Divide the block into $O(Xa^3/U^4)$ intervals
+of length at most $c_1U^5/(Xa^3)$, possible since $a\ge R$.
+As $G_a'\asymp Xa^3/U^5$, a sufficiently small $c_1$ makes
+the approximating integer constant on the starts in each interval.
+Their span is therefore $O(HU^4/(Xa^3))$.
+For three starts $u,u+b,u+b+d$ there, $b,d\ge a$. Put
+$F(t)=f(t)-f(t+a)$, so $F''\asymp Xa/U^5$. By second divided
+differences,
+\[
+ dF(u)-(b+d)F(u+b)+bF(u+b+d)\asymp bd(b+d)Xa/U^5.
+\]
+This is $\gg(b+d)/U$ by $a\ge R$, and differs from an integer
+by $O((b+d)\delta)=o((b+d)/U)$. That integer is nonzero.
+Thus $\max(b,d)\gg(U^5/(Xa))^{1/3}$. Counting alternate starts
+in the span and multiplying by the number of intervals gives
+\[
+ \ll Xa^3/U^4+HX^{1/3}U^{-5/3}a^{1/3}
+\]
+starts. Sum through $A=U/X^{5/24}$ and count larger gaps by
+total length. Including the possible last point gives
+\begin{equation}\label{gapcost}
+ \ll 1+U/A+X(A/U)^4+HX^{1/3}U^{-5/3}A^{4/3}.
+\end{equation}
+The last exponent is $h+1/3-z/3-5/18\le5/24$ precisely when
+$z\ge1+3h-35/24$, ensured by $z\ge7/24$.
+Summing blocks proves the claim. For $h>1/4$ cover the window
+by $O(X^{h-1/4})$ intervals of length $X^{1/4}$.
+At each left endpoint $x\ge X$ enlarge the length to $x^{1/4}$.
+For fixed $h>1/4$, $x^{1/8}\le\sqrt H$ eventually, giving
+the second bound in the minimum.
+\end{proof}
+
+\subsection{The character input and the ratio}
+Assume only that for all negative fundamental discriminants $D_0$
+and real $t$,
+\begin{equation}\label{ql}
+ |L(1/2+it,\chi_{D_0})|\ll_\eps (|D_0|(2+|t|))^\eps .
+\end{equation}
+GRH for these characters implies \eqref{ql} by
+\cite[Cor.~1.1 and (6)]{chandee} applied to
+$L(s+it,\chi_{D_0})$. Its degree is one, its local parameters
+have modulus at most one, and its gamma shift $1+it$ gives
+analytic conductor $\asymp |D_0|(2+|t|)$. Bounded conductor
+is covered by continuity.
+
+\begin{proposition}\label{conditional}
+Assume \eqref{ql}. Take $5/24<h=1-\beta\le1$ and $H=X^h$,
+or fixed $W$ as in Theorem~\ref{th:b} with $h=1$, $H=X$.
+Put $B=X^\rho/H$ and
+\[
+ E=\sqrt v(H^{-1/2}+B+n^{-1/2})+p^{-j-1}.
+\]
+For fixed even $k\ge2$ and odd primes $p\le X^{2/3}$ we have
+$M_1\gg X^{-1/2}$. For odd $m=2j+1\ge3$ with $1\le v=p^m/X\le X$
+the prime restriction is automatic and
+\begin{equation}\label{qlratio}
+ \left|\frac{M_m}{M_1}\right|
+ \ll_\eps \min\{v^{-1/4},X^{\beta/2}v^{-1/2+\eps}\}+X^\eps E .
+\end{equation}
+In particular, for $v\asymp X^\theta$ there is power decay when
+\begin{equation}\label{qlrange}
+ 0<\theta<\min\{h,2(h-\rho)\}.
+\end{equation}
+Constants here and in Theorem~\ref{th:b} may depend on fixed
+$\beta,k,W$ and, for Burgess estimates, the chosen $b$.
+Uniformity in $m$ uses only the displayed size restrictions.
+\end{proposition}
+\begin{proof}
+For fixed $W$ use $J_H(F)=\int_1^2\sqrt u W(u)F(u)\,du$
+and weight $A_i$ accordingly. At all levels in \eqref{extension}
+write $\Delta=D_0 g^2$, so $e\mid g$. Keep $(e,Np)=1$,
+$p\nmid N$, $(l,p)=1$ and the discriminant condition, also on
+the nonsquarefree extension. For each admissible $e$ the smoothed
+inner sum is the integral on $\Re s=1$ with measure $ds/(2\pi i)$ of
+\[
+ \widehat H_0(s)L^s L(1+s,\chi_{D_0})
+ \prod_{\ell\mid pg/e}(1-\chi_{D_0}(\ell)\ell^{-1-s}),
+\]
+where the hat denotes the Mellin transform here. Integration by
+parts gives $\widehat H_0(s)=-s^{-1}\int_0^\infty H_0'(x)x^s\,dx$,
+with rapid vertical decay in fixed strips and residue one at zero.
+Shift to $\Re s=-1/2$. The character is nonprincipal, so only
+$s=0$ contributes, giving exactly the unsmoothed sum. Polynomial
+strip growth follows already by partial summation with the period
+bound. Since $|D_0|g^2\le4nN\ll X^3$, the deleted product costs
+at most $2^{\omega(pg)}\ll_\eps X^\eps$ throughout the shift,
+and $\sum_{e\mid g}1/e\ll_\eps X^\eps$. Thus \eqref{ql} gives
+\begin{equation}\label{qltail}
+ |\A(N,r)-\A_{\le L}(N,r)|\ll_\eps X^\eps L^{-1/2}
+ \qquad(L\ge1).
+\end{equation}
+
+The unsmoothed extension is $O_\eps(X^\eps)$ by the period bound
+and harmonic summation. Thus \eqref{newpairs} charges $B$ per
+index after normalization, suppressing $X^\eps$. For $d\le\sqrt Y$,
+$Y=H$, set $L_d=Y/d^2$. There are $O(H/d^2)$ samples per index.
+Completion and restoration in Section~\ref{fullproduct} and the
+preceding subsections require $(d,ep)=1$ and $(e,p)=1$ and use
+only polynomial size of $n$ and $e\le2\sqrt n$. Per index the
+tail, completion and restoration by \eqref{means} cost respectively
+\[
+ \sum_{d\le\sqrt Y}\frac{L_d^{-1/2}}{d^2},\qquad
+ \frac1H\sum_{d\le\sqrt Y}\sqrt{L_d},\qquad
+ \sum_{d\le\sqrt Y}\frac{L_d^{-1/2}+n^{-1/2}}{d^2}+Y^{-1/2}.
+\]
+Together these are $\ll X^\eps(H^{-1/2}+n^{-1/2})$.
+The density of good levels is $d_Sp/(p+1)$ with error
+$O_\eps(X^\eps B)$ on the $H$ scale, since rounding and restoring
+$d$ cost $O(H^{-1/2})$. Likewise \eqref{shortdim} holds with
+$b_H$ replaced by $B$, using the same lcm sum. For fixed $W$
+use partial summation, with $I$ in place of $1+H/(2X)$ and
+$\int W$ multiplying the good density.
+
+There are $O(\sqrt v)$ indices. The density error on the subtracted
+term of \eqref{center} costs $O_\eps(X^\eps\sqrt v B)$;
+$Z\ll_\eps X^\eps\sqrt{pX}$ gives the final $p^{-j-1}$ in $E$.
+Consequently
+\begin{equation}\label{qlmain}
+ A_m=\frac{d_Sp^2}{p^2-1}J_H\big(u\mapsto G_k^{[p]}(v/u)\big)
+      +O_\eps(X^\eps E).
+\end{equation}
+At order one $4p<X$ eventually. Use $Z$ directly as in
+Section~\ref{division}, with only $r=0$ and $e=1,2$ even in
+the complete means. There is no $p^{-1/2}$ restoration loss:
+\begin{equation}\label{qlfirst}
+ A_1=\frac{d_SpC^{[p]}(0)}{\pi(p+1)}J_H(1)
+ +O_\eps\big(X^\eps(H^{-1/2}+B)+\iota\sqrt{p/X}\big).
+\end{equation}
+Here $\sqrt{p/X}\le X^{-1/6}$ and $\rho<h$. The positive main
+term is bounded away from zero. The dimension estimate gives
+the asserted lower bound, and its error times the bounded profile
+in \eqref{qlmain} is absorbed by $X^\eps E$ upon normalization.
+Divide by $A_1$ and apply Section~\ref{fullproduct} to get
+\eqref{qlratio}. For variable even $k$ the ratio still admits
+$k^2v^{-1/4}$ in place of the minimum and $kE$ in place of $E$,
+by the same variation estimates. No uniform dimension bound in
+$k$ or uniformity over varying BV weights is asserted.
+Finally $\sqrt{v/n}=X^{-1/2}$ and $p^{-j-1}\le n^{-1/2}$,
+giving \eqref{qlrange}.
+\end{proof}
+
+\subsection{Comparison and selected levels}
+Even $\rho_0$ gives $\theta<\min\{h,2h-1/2\}$ for $h>1/4$.
+This strictly exceeds both thresholds of Theorem~\ref{th:b}.
+Indeed $(10h-4)/9$ is smaller than each entry for $1/4<h\le1$.
+The Burgess numerator $8bh-2b-2$ is less than both $8bh$ and
+$4b(2h-1/2)$, while $2b^2+5b+1>8b$ for $b\ge3$.
+At $h=1/4$ using $\rho_0$ leaves $X^{\rho_0}/H=1$ even under
+\eqref{ql}. Conversely the Burgess numerator is $-2$ there
+even if the sieve error is removed. Combining \eqref{newpairs}
+and \eqref{qltail} gives $B=X^{-1/24}$ and $0<\theta<1/12$.
+
+\begin{corollary}\label{qlselect}
+Assume \eqref{ql}. For $0<\beta<19/24$ all conclusions of
+Corollary~\ref{obstruction} hold with any fixed odd $m\ge5$
+satisfying
+\[
+ \frac1{m-1}<\min\{c,h,2(h-\rho)\}.
+\]
+For $3/4\le\beta<19/24$ the window condition is exactly
+$\beta<19/24-1/(2(m-1))$. At $\beta=3/4$ one can take $m=15$
+if $c>1/14$.
+\end{corollary}
+\begin{proof}
+At $X=p^{m-1}$ we have $v=p=X^{1/(m-1)}$.
+Proposition~\ref{conditional} supplies the positive denominator
+and power decay. The pointwise positivity and lower-mode estimates
+in Corollary~\ref{obstruction} are unchanged since $N\asymp X$.
+Select a level with $a_m\le M_m/M_1$ by the same positive weights.
+The half-interval tests then apply verbatim. This gives a
+one-sided bound on a selected sequence. In the shorter range
+$\rho=5/24$, giving the stated strict inequality.
+\end{proof}
+
+The sign threshold has a separate, unconditional extension.
+Proposition~\ref{threshold} holds for $0<\beta<19/24$.
+Indeed $p\ll X^{1/3}$ there, so $T_1\ll X^{2/3}$.
+In Section~\ref{division} retain $b=5$ and replace the discarded
+sieve error by \eqref{newpairs}. The cutoff
+$L_*=T_1^{6/35}H^{10/7}\ge H$ still applies, and
+$T_1^{3/35}H^{-2/7}\ll X^{2/35-2h/7}=o(1)$.
+Thus $B_H\to d_S$ and $A_1\to d_SC(0)/\pi$ unconditionally.
+Equation~\eqref{zeroonly} gives the same limit \eqref{crossing}.
+
 \section{Finite checks}\label{checks}
 In the three spaces below the normalized generator is the eta product
 $\eta(z)^k\eta(Nz)^k$. Taking the logarithmic derivative of this
@@ -2179,7 +2440,7 @@ These finite calculations test normalizations and identities.
 They provide no asymptotic estimate.
 
 \section*{Data and Code Availability}
-The accompanying v5.0.0 repository provides three Python programs
+The accompanying v5.0.0 repository provides four Python programs
 using only the standard library. No external dataset is needed.
 The first checks \eqref{sieved} at 13,066 frequencies in cyclotomic
 rings. Omitting the sieve fails in 166 of 384 groups.
@@ -2197,16 +2458,27 @@ The third checks the fixed-prime correction, the sine identity,
 the half-interval tests in Corollary~\ref{obstruction},
 the three discrepancy constants and the rational bounds in
 \eqref{crossing}, with arithmetic and manuscript mutation tests.
-These tests do not certify the asymptotic proofs.
+The fourth checks the exponents in Lemma~\ref{quarter}, the gap
+identity, the balances and strict thresholds of Section~\ref{hybrid}
+and mutations of the formulas. These tests do not certify the
+asymptotic proofs.
 
 \begin{thebibliography}{99}
+\bibitem{bord} O. Bordell\`es, \emph{Multiplicative functions over short
+segments}, Acta Arith. \textbf{157} (2013), 1--10.
 \bibitem{cardi} J. Cardi, \emph{Joint level-weight murmurations:
 prime averaging and the cubic pointwise range},
 \href{https://arxiv.org/abs/2607.08982}{arXiv:2607.08982v2} (2026).
+\bibitem{chandee} V. Chandee, \emph{Explicit upper bounds for
+$L$-functions on the critical line},
+\href{https://arxiv.org/abs/0906.4177v1}{arXiv:0906.4177v1}.
 \bibitem{del} P. Deligne, \emph{La conjecture de Weil. I},
 Publ. Math. IHES \textbf{43} (1974), 273--307.
 \bibitem{weil} P. Deligne, \emph{La conjecture de Weil. II},
 Publ. Math. IHES \textbf{52} (1980), 137--252.
+\bibitem{ft} M. Filaseta and O. Trifonov, \emph{The distribution of
+fractional parts with applications to gap results in number theory},
+Proc. London Math. Soc. (3) \textbf{73} (1996), 241--278.
 \bibitem{primes} E. Fouvry, E. Kowalski and P. Michel,
 \emph{Algebraic trace functions over the primes},
 Duke Math. J. \textbf{163} (2014), 1683--1736.
@@ -2248,6 +2520,8 @@ Conference Series in Mathematics 102, AMS, 2004.
 \bibitem{sz} N.-P. Skoruppa and D. Zagier,
 \emph{Jacobi forms and a certain space of modular forms},
 Invent. Math. \textbf{94} (1988), 113--146.
+\bibitem{zhao} Z. Zhao, \emph{Integral points close to smooth
+plane curves}, \href{https://arxiv.org/abs/2407.01778v1}{arXiv:2407.01778v1}.
 \bibitem{zub} N. Zubrilina, \emph{Murmurations},
 Invent. Math. \textbf{241}(3) (2025), 627--680,
 \href{https://doi.org/10.1007/s00222-025-01347-8}{doi:10.1007/s00222-025-01347-8},

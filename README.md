@@ -12,6 +12,31 @@ omoriray | 2027-01-01
 We count embeddings of newforms at squarefree levels with fixed even
 weight. Write m = 2j+1 for the odd order and v = p^m/X.
 
+### Section 11 extension (awaiting independent review)
+
+Theorems A-C remain unconditional. For H = X^h, h = 1-beta, the
+new unconditional square-divisor count in Lemma 11.1 costs
+X^(rho+epsilon), with
+
+    rho = min(max(h/2, 1/4), 5/24 + max(h-1/4, 0)).
+
+Together with the existing first-moment Burgess bound this extends the
+weight-two sign threshold to 0 < beta < 19/24 unconditionally.
+
+Proposition 11.2 assumes hybrid Lindelof on the critical line for
+negative fundamental quadratic characters. GRH for these characters
+suffices. For fixed even k, fixed 0 <= beta < 19/24 and 1 <= v <= X,
+the ratio decays by a power when v is of order X^theta and
+0 < theta < min(h, 2(h-rho)). This includes the fixed BV weight at
+beta = 0. Combining Lindelof with the earlier square sieve gives
+0 < theta < min(h, 2h-1/2) for h > 1/4.
+
+For 3/4 <= beta < 19/24 both inputs give 0 < theta < 19/12 - 2 beta.
+Corollary 11.3 selects levels as in Corollary 3.2 for 0 < beta < 19/24
+and 1/(m-1) < min(c, h, 2(h-rho)). At beta = 3/4 the strict limit is
+theta < 1/12, so m = 15 works for c > 1/14. Selection is one-sided.
+The version remains unchanged while these results await review.
+
 ### Results from v4.0.0
 
 At a single squarefree level N, take an odd prime p not dividing N with
@@ -119,10 +144,11 @@ CI uses Python 3.13 and Node.js 22. From the repository root run
 python -B scripts/verify_certificates.py
 python -B scripts/verify_v3.py
 python -B scripts/verify_v4.py
+python -B scripts/verify_short.py
 node .github/check.mjs
 ~~~
 
-The Node check reruns all three standard-library Python suites. The first checks
+The Node check reruns all four standard-library Python suites. The first checks
 13,066 frequencies in cyclotomic rings, detects 166 groups where omitting
 the sieve fails, and tests 951 projected Kloosterman rows, 64 residue
 collision blocks, 7,329 conductor reductions and 30 square sieve counts.
@@ -142,6 +168,9 @@ three squared constants and their decimal rounding, and encloses the
 Euler product using 78,498 primes through 10^6 and a telescoping tail.
 It also tests signed selection and half-interval pairings through m = 43.
 It rejects 33 manuscript mutations and six arithmetic negative controls.
+The short-interval suite uses rational endpoint checks for the sieve
+blocks, exact gap and exponent identities, strict range tests and
+in-memory mutations. It does not verify the analytic estimates or GRH.
 The proofs use cited results including the trace formula, the quadratic
 large sieve, Burgess, Deligne and Fouvry--Kowalski--Michel.
 
@@ -154,7 +183,7 @@ node .github/check.mjs
 ~~~
 
 With a populated Tectonic cache, add --only-cached to each build.
-Both sources are identical. The local PDFs have 32 pages each.
+Both sources are identical. The local PDFs have 36 pages each.
 CI checks the release files and certificates.
 When local TeX logs are present, the Node check requires both completed
 builds with equal page counts and no warnings or box diagnostics.
