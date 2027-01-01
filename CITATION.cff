@@ -3,7 +3,7 @@ message: "Please cite the public preprint using this metadata."
 title: "Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry"
 authors:
   - name: omoriray
-version: 5.0.0
+version: 6.0.0
 date-released: 2027-01-01
 preferred-citation:
   type: unpublished
@@ -11,4 +11,4 @@ preferred-citation:
   authors:
     - name: omoriray
   year: 2026
-  notes: "Preprint v5.0.0, January 1, 2027."
+  notes: "Preprint v6.0.0, January 1, 2027."

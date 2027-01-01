@@ -1,4 +1,4 @@
-# Vertical-Sato-Tate-Murmurations v5.0.0
+# Vertical-Sato-Tate-Murmurations v6.0.0
 
 **Odd Fricke traces across the prime-power transition and vertical Sato-Tate asymmetry**
 
@@ -12,10 +12,10 @@ omoriray | 2027-01-01
 We count embeddings of newforms at squarefree levels with fixed even
 weight. Write m = 2j+1 for the odd order and v = p^m/X.
 
-### Section 11 extension (awaiting independent review)
+### Section 11 short intervals
 
 Theorems A-C remain unconditional. For H = X^h, h = 1-beta, the
-new unconditional square-divisor count in Lemma 11.1 costs
+combined unconditional square-divisor count in Lemma 11.1 costs
 X^(rho+epsilon), with
 
     rho = min(max(h/2, 1/4), 5/24 + max(h-1/4, 0)).
@@ -32,10 +32,15 @@ beta = 0. Combining Lindelof with the earlier square sieve gives
 0 < theta < min(h, 2h-1/2) for h > 1/4.
 
 For 3/4 <= beta < 19/24 both inputs give 0 < theta < 19/12 - 2 beta.
-Corollary 11.3 selects levels as in Corollary 3.2 for 0 < beta < 19/24
+Under the same hybrid Lindelof assumption, Corollary 11.3 selects levels as in Corollary 3.2 for 0 < beta < 19/24
 and 1/(m-1) < min(c, h, 2(h-rho)). At beta = 3/4 the strict limit is
 theta < 1/12, so m = 15 works for c > 1/14. Selection is one-sided.
-The version remains unchanged while these results await review.
+The contribution here is the combined estimate and its application to
+Fricke traces. For related short-interval sieve results see
+[Pandey](https://arxiv.org/abs/2401.13981) and
+[Trifonov, Theorem 2](https://arxiv.org/abs/2609.17715).
+We make no priority claim. The proof received independent AI review.
+This preprint has not undergone journal peer review.
 
 ### Results from v4.0.0
 
@@ -54,7 +59,7 @@ the projections tend to the translated profile of
 [Jeong, Oh and Yang](https://arxiv.org/html/2612.40794v1), who conjecture
 the tilted profile for a different family of elliptic curves.
 
-### New in v5.0.0: Corollary 3.2 of Theorem B (awaiting independent review)
+### Corollary 3.2 of Theorem B (v5.0.0)
 
 Fix even k >= 2, c > 0 and 0 < beta < 3/4. Choose an integer b >= 3
 above 1/(3-4 beta), then a fixed odd m >= 5 with

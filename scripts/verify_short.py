@@ -1,4 +1,4 @@
-"""Exact v5.0.0 short-interval checks. Run with python -B."""
+"""Exact v6.0.0 short-interval checks. Run with python -B."""
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -154,6 +154,23 @@ def manuscript():
         for formula, old, new in tests:
             reject(validate, part.replace(formula, formula.replace(old, new)))
             total += 1
+    readme = (Path(__file__).resolve().parents[1]/"README.md").read_text("ascii")
+    for text, formula, old, new in (
+        (source, r"The sign change holds unconditionally for $0<\beta<19/24$.", "19/24", "4/5"),
+        (section, r"\frac{2w-3a}{(2w-3a,4a)}", "4a", "2a"),
+        (section, r"dF(u)-(b+d)F(u+b)+bF(u+b+d)", "-(b+d)", "+(b+d)"),
+        (section, r"\prod_{\ell\mid pg/e}(1-\chi_{D_0}(\ell)\ell^{-1-s})", "1-", "1+"),
+        (section, r"Proposition~\ref{threshold} holds for $0<\beta<19/24$.", "19/24", "4/5"),
+        (readme, "0 < beta < 19/24 unconditionally", "19/24", "4/5"),
+        (readme, "0 < theta < 19/12 - 2 beta", "19/12", "20/12"),
+        (readme, "Under the same hybrid Lindelof assumption, Corollary 11.3", "hybrid", "no"),
+        (readme, "theta < 1/12, so m = 15 works for c > 1/14", "15", "13"),
+    ):
+        def verify_fragment(candidate):
+            assert formula in candidate, formula
+        verify_fragment(text)
+        reject(verify_fragment, text.replace(formula, formula.replace(old, new)))
+        total += 1
     return total
 
 
@@ -168,4 +185,4 @@ if __name__ == "__main__":
     reject(balances, F(1, 3))
     reject(balances, F(1, 2), 13)
     print("PASS short intervals: exact blocks, balances, strict thresholds,",
-          manuscript(), "manuscript mutations and 5 arithmetic controls")
+          manuscript(), "manuscript and README mutations and 5 arithmetic controls")

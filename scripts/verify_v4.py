@@ -1,4 +1,4 @@
-"""Exact v5.0.0 certificates. Standard library only, run with python -B."""
+"""Exact v6.0.0 certificates. Standard library only, run with python -B."""
 from fractions import Fraction as F
 from math import comb, isqrt
 from pathlib import Path
